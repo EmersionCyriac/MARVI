@@ -91,20 +91,6 @@ header {
   display: block;
 }
 
-.association-block {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.association-text {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #94a3b8;
-  white-space: nowrap;
-}
 
 .brand {
   order: 1;
@@ -882,13 +868,6 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus {
     width: 100%;
   }
 
-  .association-block {
-    gap: 0.45rem;
-  }
-
-  .association-text {
-    font-size: 0.65rem;
-  }
 
   .header-logo-card {
     height: 38px;
