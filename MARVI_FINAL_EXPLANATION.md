@@ -75,9 +75,6 @@ Even when the AI predicts plenty of water, it **never** advises a farmer to plan
 
 ---
 
-
----
-
 ## 4. How Does the Well Color System Work? (Traffic-Light Crop Allocations)
 
 The system assigns every well a simple **Traffic-Light Color (🟢 Green, 🟡 Amber, 🔴 Red)** based on the remaining saturated water column (the distance between the water table and the well bottom):
