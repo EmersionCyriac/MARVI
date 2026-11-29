@@ -65,10 +65,12 @@ Translates water into real money using government Mandi prices (MSP) and officia
 * **Expected Profit**: Net margin in Rupees after all costs are paid.
 * **Pumping Penalty**: Automatically calculates the extra electricity or diesel cost when pumping from deep underground (below 10 meters).
 
-### 6. Two-Way Integration with the OurWater App
-Connects directly to the existing **OurWater (MyWell)** app that Bhujal Jankaars already use on their phones:
-* **Step 1 (Pulls Data)**: Reads weekly sounder tape measurements and rain logs from volunteers automatically.
-* **Step 2 (Sends Answers)**: Pushes simple traffic-light guidance (🟢 Safe, 🟡 Alert, 🔴 Stress) and crop advice directly to farmer mobile feeds and village noticeboards.
+### 6. Plug-and-Play Integration Blueprint for OurWater
+Architected to plug directly into the existing **OurWater (MyWell)** app that Bhujal Jankaars already use on their phones:
+* **The Ready Pipeline**: Built with standard REST API endpoints ready to connect as soon as bilateral project access is enabled:
+  * `GET /api/v1/ourwater/readings` (to pull volunteer well measurements and rainfall into the AI)
+  * `POST /api/v1/advisory/village` (to push traffic-light alerts and crop profit advice directly into village phone feeds)
+* **Current Status**: Tested and validated on the real **9-year historical MARVI Dharta dataset** (452 weekly measurements) and CGWB piezometer data, with the live connection blueprint ready for deployment.
 
 ### 7. The "Never Gamble" Farming Rule (Hedging)
 Even when the AI predicts plenty of water, it **never** advises a farmer to plant 100% Wheat. It always recommends a protective mix (such as 75% Wheat + 25% Mustard). Mustard requires very little water, guaranteeing a harvest even if the winter turns unusually dry.
@@ -128,17 +130,16 @@ Here is why it works:
 
 ---
 
-## 7. Why Do We Connect to OurWater?
+## 7. Why Is the OurWater Connection Built Into the Design?
 
-Villagers already have the **OurWater (MyWell)** app on their smartphones and know how to use it. We connect Smart MARVI to OurWater so nobody has to learn a complicated new system:
+**Are we streaming live data from OurWater right now?**
+No. The live OurWater production servers are restricted and require bilateral partner permissions and API keys under the upcoming project phase. Right now, Smart MARVI runs and validates on the **real 9-year historical MARVI field dataset** (452 consecutive weekly measurements collected by Bhujal Jankaars in Dharta) and the government CGWB piezometer records.
 
-* **No Extra Work for Volunteers**: Bhujal Jankaars measure wells on Sundays and enter numbers into OurWater just like they have always done.
-* **Automatic Ingest (`GET`)**: Smart MARVI automatically pulls those weekly numbers into its AI engine.
-* **Instant Typo Check**: The built-in Data Guard cleans out errors and pump drawdowns on the fly.
-* **Clear Advice Sent Back (`POST`)**: Smart MARVI pushes simple, traffic-light decisions right back to the farmers' mobile screens and village noticeboards:
-  > *“Aquifer is GREEN. Safe to sow 75% Wheat + 25% Mustard. Expected profit: ₹44,500/ha.”*
-
-This turns traditional MARVI from a **one-way data collection chore** into a **two-way community service that protects farmers' livelihoods**.
+**Why did we build this API bridge into the prototype?**
+For the **Maitri proposal**, reviewers need to see that Smart MARVI is not an isolated science experiment, but a **ready-to-plug intelligence layer**:
+* **No New App Needed**: Villagers already have OurWater on their phones. We designed Smart MARVI so volunteers do not have to learn a new app.
+* **Ready-to-Deploy REST Blueprints**: We built the exact endpoints (`GET` for reading volunteer logs and `POST` for pushing advisories) so that the minute bilateral credentials are greenlit, the live connection can be turned on without rewriting any code.
+* **Two-Way Value**: It proves to reviewers how MARVI can evolve from a one-way data collection project into a real-time advisory service that sends water and profit advice straight back to farmers.
 
 ---
 
@@ -167,7 +168,7 @@ To make sure a farmer’s family and income are never put at risk by an AI glitc
 | **How accurate is it?** | 98.8% accuracy (average error is only ~6 to 40 cm). |
 | **Why is it reliable?** | Enforces real-world physics laws + has an automated typo/pump detector. |
 | **Does it show money?** | Yes: Calculates cultivation cost, gross revenue, net profit in Rupees, and pumping electricity penalties. |
-| **Does it connect to OurWater?** | Yes: Automatically reads volunteer sounder logs and sends simple farming advice back to phones. |
+| **Does it connect to OurWater?** | Ready blueprint: Built with two-way REST APIs (GET/POST) ready to plug into OurWater once API access is approved (currently validated on 9 years of real MARVI field logs). |
 | **Who benefits?** | Village farmers, Bhujal Jankaars, and water committees to prevent crop failure and debt. |
 | **Where can I see it live?** | Operational on Vercel at: **https://smart-marvi.vercel.app/** |
 
