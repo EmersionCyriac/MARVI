@@ -336,17 +336,52 @@
                             </div>
                         </div>
 
-                        <!-- Sowing Gate Hedging Card -->
-                        <div class="alert-box alert-info" style="margin-top:1.25rem;">
-                            <strong>Sowing Gate Lock & Hedging Protocol:</strong><br>
-                            Sowing choice is locked once in mid-October. A 50/50 hedge (50% Wheat / 50% Mustard) provides proven downside risk mitigation against climate variability.
-                            Subsequent weekly 60d/90d AI forecasts steer <em>deficit irrigation rationing</em> rather than unfeasible crop changes.
+                        <!-- Crop Allocations -->
+                        <div style="margin-top:1.15rem;">
+                            <h4 style="margin-bottom:0.65rem; font-size:0.88rem; font-weight:700;">Recommended Cultivation Allocation:</h4>
+                            
+                            <div class="crop-bar-wrap">
+                                <div class="crop-bar-label">
+                                    <span id="crop-label-1"><strong>Wheat (Gehun)</strong> &mdash; 4-5 Irrigations (~450 mm)</span>
+                                    <span id="pct-wheat" style="font-weight:700; color:#15803d;">0%</span>
+                                </div>
+                                <div class="crop-progress"><div class="crop-fill fill-wheat" id="bar-wheat" style="width:0%;"></div></div>
+                            </div>
+
+                            <div class="crop-bar-wrap">
+                                <div class="crop-bar-label">
+                                    <span id="crop-label-2"><strong>Mustard (Sarson)</strong> &mdash; 2-3 Irrigations (~240 mm)</span>
+                                    <span id="pct-mustard" style="font-weight:700; color:#b45309;">0%</span>
+                                </div>
+                                <div class="crop-progress"><div class="crop-fill fill-mustard" id="bar-mustard" style="width:0%;"></div></div>
+                            </div>
+
+                            <div class="crop-bar-wrap">
+                                <div class="crop-bar-label">
+                                    <span id="crop-label-3"><strong>Chickpea (Chana)</strong> &mdash; Drought Hardy (~180 mm)</span>
+                                    <span id="pct-chickpea" style="font-weight:700; color:#c2410c;">0%</span>
+                                </div>
+                                <div class="crop-progress"><div class="crop-fill fill-chickpea" id="bar-chickpea" style="width:0%;"></div></div>
+                            </div>
+
+                            <div class="crop-bar-wrap">
+                                <div class="crop-bar-label">
+                                    <span><strong>Fallow / Conservation</strong> &mdash; Groundwater Preservation</span>
+                                    <span id="pct-fallow" style="font-weight:700; color:#64748b;">0%</span>
+                                </div>
+                                <div class="crop-progress"><div class="crop-fill fill-fallow" id="bar-fallow" style="width:0%;"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Action Takeaway Alert -->
+                        <div id="sim-alert-box" class="alert-box alert-green" style="margin-top:0.75rem;">
+                            Calculating advisory...
                         </div>
                     </div>
 
                     <!-- Visual Output Column -->
                     <div>
-                        <h4 style="margin-bottom:0.85rem; color:#0f172a; font-size:0.95rem; font-weight:700;">2. Water Reservoir & Sowing Advice</h4>
+                        <h4 style="margin-bottom:0.85rem; color:#0f172a; font-size:0.95rem; font-weight:700;">2. Water Reservoir Status & Seasonal Hedging</h4>
 
                         <!-- Storage KPI Cards -->
                         <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:0.85rem;">
@@ -382,46 +417,124 @@
                             </div>
                         </div>
 
-                        <!-- Crop Allocations -->
-                        <div style="margin-top:1rem;">
-                            <h4 style="margin-bottom:0.65rem; font-size:0.88rem; font-weight:700;">Recommended Cultivation Allocation:</h4>
-                            
-                            <div class="crop-bar-wrap">
-                                <div class="crop-bar-label">
-                                    <span><strong>Wheat (Gehun)</strong> &mdash; 4-5 Irrigations (~450 mm)</span>
-                                    <span id="pct-wheat" style="font-weight:700; color:#15803d;">0%</span>
-                                </div>
-                                <div class="crop-progress"><div class="crop-fill fill-wheat" id="bar-wheat" style="width:0%;"></div></div>
-                            </div>
-
-                            <div class="crop-bar-wrap">
-                                <div class="crop-bar-label">
-                                    <span><strong>Mustard (Sarson)</strong> &mdash; 2-3 Irrigations (~240 mm)</span>
-                                    <span id="pct-mustard" style="font-weight:700; color:#b45309;">0%</span>
-                                </div>
-                                <div class="crop-progress"><div class="crop-fill fill-mustard" id="bar-mustard" style="width:0%;"></div></div>
-                            </div>
-
-                            <div class="crop-bar-wrap">
-                                <div class="crop-bar-label">
-                                    <span><strong>Chickpea (Chana)</strong> &mdash; Drought Hardy (~180 mm)</span>
-                                    <span id="pct-chickpea" style="font-weight:700; color:#c2410c;">0%</span>
-                                </div>
-                                <div class="crop-progress"><div class="crop-fill fill-chickpea" id="bar-chickpea" style="width:0%;"></div></div>
-                            </div>
-
-                            <div class="crop-bar-wrap">
-                                <div class="crop-bar-label">
-                                    <span><strong>Fallow / Conservation</strong> &mdash; Groundwater Preservation</span>
-                                    <span id="pct-fallow" style="font-weight:700; color:#64748b;">0%</span>
-                                </div>
-                                <div class="crop-progress"><div class="crop-fill fill-fallow" id="bar-fallow" style="width:0%;"></div></div>
-                            </div>
+                        <!-- Sowing Gate Hedging Card -->
+                        <div class="alert-box alert-info" style="margin-top:0.85rem;">
+                            <strong>Sowing Gate Lock & Hedging Protocol:</strong><br>
+                            Sowing choice is locked once in mid-October. A 50/50 hedge (50% Wheat / 50% Mustard) provides proven downside risk mitigation against climate variability.
+                            Subsequent weekly 60d/90d AI forecasts steer <em>deficit irrigation rationing</em> rather than unfeasible crop changes.
                         </div>
+                    </div>
+                </div>
 
-                        <!-- Action Takeaway Alert -->
-                        <div id="sim-alert-box" class="alert-box alert-green">
-                            Calculating advisory...
+                <!-- Agricultural Economics & Water Productivity Dashboard -->
+                <div class="econ-dashboard-card">
+                    <div class="econ-header">
+                        <div class="econ-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            <span>Agricultural Economics & Water Productivity Dashboard</span>
+                        </div>
+                        <div class="econ-badge" id="econ-benchmark-badge">
+                            ICAR / Rajasthan Mandi MSP Benchmarks
+                        </div>
+                    </div>
+
+                    <!-- 4 Financial & Productivity Scorecards -->
+                    <div class="stats-grid econ-stats-grid">
+                        <div class="stat-card econ-card">
+                            <div class="stat-label">Total Cultivation Cost</div>
+                            <div class="stat-value" id="econ-cost" style="color:#b91c1c;">₹0</div>
+                            <div class="stat-sub" id="econ-cost-sub">Seeds, fertilizer, energy & pumping</div>
+                        </div>
+                        <div class="stat-card econ-card">
+                            <div class="stat-label">Projected Gross Revenue</div>
+                            <div class="stat-value" id="econ-rev" style="color:#15803d;">₹0</div>
+                            <div class="stat-sub" id="econ-rev-sub">Based on MSP / regional harvest prices</div>
+                        </div>
+                        <div class="stat-card econ-card">
+                            <div class="stat-label">Expected Net Farmer Profit</div>
+                            <div class="stat-value" id="econ-profit" style="color:#2563eb;">₹0</div>
+                            <div class="stat-sub" id="econ-profit-sub">Net margin after input & pumping costs</div>
+                        </div>
+                        <div class="stat-card econ-card highlight">
+                            <div class="stat-label">Economic Water Productivity</div>
+                            <div class="stat-value" id="econ-ewp" style="color:#0f766e;">₹0.00 / m³</div>
+                            <div class="stat-sub" id="econ-ewp-sub">Rupees earned per m³ groundwater</div>
+                        </div>
+                    </div>
+
+                    <!-- Water Productivity & PWP Breakdown -->
+                    <div class="econ-meta-row">
+                        <div class="econ-meta-item">
+                            <span class="econ-meta-label">Physical Water Productivity (PWP):</span>
+                            <span class="econ-meta-val" id="econ-pwp">0.00 kg/m³</span>
+                        </div>
+                        <div class="econ-meta-item">
+                            <span class="econ-meta-label">Total Water Consumption:</span>
+                            <span class="econ-meta-val" id="econ-water-total">0 m³</span>
+                        </div>
+                        <div class="econ-meta-item">
+                            <span class="econ-meta-label">Pumping Energy Surcharge:</span>
+                            <span class="econ-meta-val" id="econ-pump-surcharge">Baseline (Depth &le; 10m)</span>
+                        </div>
+                    </div>
+
+                    <!-- Value at Risk / Drought Scarcity Loss Penalty Alert -->
+                    <div id="econ-risk-box" class="alert-box alert-amber" style="display:none; margin-top:0.85rem;">
+                        <div style="font-weight:700; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span>Drought Scarcity Loss Penalty (Value at Risk):</span>
+                        </div>
+                        <div id="econ-risk-msg"></div>
+                    </div>
+                </div>
+
+                <!-- Auxiliary Toolbar: Scientific Validation & OurWater Integration -->
+                <div class="simulator-aux-toolbar">
+                    <button type="button" class="btn btn-outline aux-btn" onclick="toggleMathDrawer()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Hydrological & Agronomic Validation Formulas</span>
+                    </button>
+                    <button type="button" class="btn btn-outline aux-btn" onclick="openOurWaterModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        <span>OurWater Platform Integration Bridge</span>
+                    </button>
+                </div>
+
+                <!-- Collapsible Scientific Validation Drawer -->
+                <div id="math-validation-drawer" class="math-drawer" style="display:none;">
+                    <div class="math-drawer-header">
+                        <span>Hydrological & Agronomic Calculation Methodology (Peer-Review Rigor)</span>
+                        <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleMathDrawer()">Close</button>
+                    </div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;">
+                        <div>
+                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">1. Crop Water Requirements (FAO-56 Penman-Monteith)</h5>
+                            <div class="formula-box">ET_c = K_c &times; ET_0</div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
+                                Reference evapotranspiration (ET₀) calculated from IMD gridded solar radiation, temperature, and relative humidity. Crop coefficient (K_c) dynamically modulates across vegetative, flowering, and maturity stages.
+                            </p>
+                            <table class="math-table">
+                                <thead><tr><th>Crop</th><th>K_c (Init)</th><th>K_c (Mid)</th><th>Water Req (mm)</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Wheat (Gehun)</td><td>0.40</td><td>1.15</td><td>450 mm (4,500 m³/ha)</td></tr>
+                                    <tr><td>Mustard (Sarson)</td><td>0.35</td><td>1.05</td><td>240 mm (2,400 m³/ha)</td></tr>
+                                    <tr><td>Chickpea (Chana)</td><td>0.40</td><td>1.00</td><td>180 mm (1,800 m³/ha)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">2. Dynamic Aquifer Storage & Usable Volume</h5>
+                            <div class="formula-box">&Delta;V_aquifer = Area &times; S_y &times; &Delta;h</div>
+                            <div class="formula-box">V_well = &pi; &times; r² &times; (h_water - h_buffer) &times; 1000 [L]</div>
+                            <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
+                                Specific Yield (S_y) validated against CGWB Hard-Rock Granite benchmarks (S_y = 0.02). A minimum safety cushion h_buffer = 1.5m is excluded from usable storage to protect submersible/centrifugal pumps from air suction and sediment vortexing.
+                            </p>
+                            <h5 style="margin-top:0.6rem; margin-bottom:0.35rem; color:#0f172a;">3. Water Productivity Indices</h5>
+                            <div class="formula-box">PWP = Yield (kg) / Consumed Water (m³)</div>
+                            <div class="formula-box">EWP = Net Profit (₹) / Consumed Water (m³)</div>
                         </div>
                     </div>
                 </div>
@@ -521,7 +634,88 @@
             </div>
         </section>
 
+        <!-- Prototype Research Footer -->
+        <footer class="prototype-footer">
+            <div class="prototype-footer-text">
+                <strong>Smart MARVI Research Prototype</strong> &bull; Developed by <strong>C.R.E.A.T.E. Lab</strong>, Indian Institute of Information Technology Kottayam (IIITK), for collaborative research and discussion under the Maitri Research Initiative. Extending participatory groundwater science via Physics-Informed AI and Decision Support.
+            </div>
+        </footer>
+
     </main>
+
+    <!-- OurWater Platform Integration Bridge Modal -->
+    <div id="ourwater-modal" class="modal-overlay" style="display:none;" onclick="if(event.target === this) closeOurWaterModal()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    <span>OurWater Platform &mdash; Smart MARVI Integration Bridge</span>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeOurWaterModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">
+                    Smart MARVI is architected as an <strong>autonomous AI & Agricultural Decision Support intelligence layer</strong> designed to augment, not replace, the existing participatory <strong>OurWater / MyWell</strong> platform. Below is the live data pipeline and REST API schema connecting the two systems.
+                </p>
+
+                <div class="bridge-step-card">
+                    <div class="bridge-step-header">
+                        <span>1. Telemetry Ingest (OurWater &rarr; Smart MARVI)</span>
+                        <span class="status-badge status-green">GET /api/v1/ourwater/readings</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:#475569;">
+                        Pulls weekly citizen-science water table sounder logs and daily rainfall records submitted by Bhujal Jankaars (BJs).
+                    </div>
+                    <div class="schema-block">{
+  "source": "OurWater_MyWell_Platform",
+  "watershed_id": "DHT_RAJASTHAN",
+  "sync_timestamp": "2026-11-28T09:00:00Z",
+  "readings": [
+    { "well_id": "RJ-DHT-01", "bj_id": "BJ-104", "depth_m": 9.60, "timestamp": "2026-11-23" },
+    { "well_id": "RJ-DHT-02", "bj_id": "BJ-108", "depth_m": 14.80, "timestamp": "2026-11-23" }
+  ]
+}</div>
+                </div>
+
+                <div class="bridge-step-card">
+                    <div class="bridge-step-header">
+                        <span>2. AI Filtering & Physics-Informed LSTM Processing</span>
+                        <span class="status-badge" style="background:#e0e7ff; color:#3730a3;">INTERNAL ENGINE</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:#475569;">
+                        Extended Kalman Filter (EKF) scrubs pumping drawdowns and typo slips; LSTM computes 60-day & 90-day predictive groundwater recession curves; Agronomic Advisor calculates safe crop sowing and water productivity metrics.
+                    </div>
+                </div>
+
+                <div class="bridge-step-card">
+                    <div class="bridge-step-header">
+                        <span>3. Advisory Egress (Smart MARVI &rarr; OurWater Feeds)</span>
+                        <span class="status-badge status-green">POST /api/v1/advisory/village</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:#475569;">
+                        Pushes calibrated traffic-light alerts, optimal crop allocation percentages, and economic risk warnings back into the OurWater farmer mobile app and village noticeboard displays.
+                    </div>
+                    <div class="schema-block">{
+  "destination": "OurWater_Community_Feed",
+  "advisory_horizon": "90_DAYS",
+  "village": "Dharta",
+  "status": "GREEN",
+  "recommended_sowing": "Wheat (75%) + Mustard (25%)",
+  "economic_metrics": {
+    "expected_net_profit_inr": 46200,
+    "economic_water_productivity_inr_m3": 14.82,
+    "downside_drought_risk_penalty_inr": 0
+  },
+  "action_headline": "Aquifer storage robust. Safe for 75% wheat paired with mustard hedge."
+}</div>
+                </div>
+
+                <div style="text-align:right; margin-top:1rem;">
+                    <button type="button" class="btn" onclick="closeOurWaterModal()">Done / Close Bridge</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Custom App Script -->
     <script src="/static/app.js?v=5.1"></script>

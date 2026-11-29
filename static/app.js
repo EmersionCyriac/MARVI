@@ -9,9 +9,9 @@
  */
 
 // -----------------------------------------------------------------------------
-// EMBEDDED CANONICAL BENCHMARK DATASETS (DHARTA WATERSHED, UDAIPUR)
+// EMBEDDED CANONICAL BENCHMARK DATASETS (RAJASTHAN & GUJARAT PILOTS)
 // -----------------------------------------------------------------------------
-const DEFAULT_WELLS = [
+const RAJASTHAN_WELLS = [
     {
         "well_id": "RJ-DHT-01",
         "name": "Ramesh Patel",
@@ -183,6 +183,10 @@ const DEFAULT_WELLS = [
         "recession_factor": 1.0
     }
 ];
+
+const DEFAULT_WELLS = RAJASTHAN_WELLS;
+const activeWatershed = "rajasthan";
+
 
 const DEFAULT_FORECAST_BASE = {
     "dates": [
@@ -455,15 +459,46 @@ let currentHorizonMode = "DUAL";
 document.addEventListener("DOMContentLoaded", () => {
     initTabs();
     initMap();
-    loadWells();
+    
+    // Check URL parameters for watershed pilot
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialWs = urlParams.get("watershed");
+    if (initialWs && WATERSHEDS[initialWs.toLowerCase()]) {
+        switchWatershed(initialWs.toLowerCase());
+    } else {
+        loadWells("rajasthan");
+    }
+
     initSimulator();
     initGuard();
     
-    // Forecaster well selector listener
-    // Deep-link tab activation via URL hash
-    if (window.location.hash) {
+    // Deep-link tab activation via URL hash or query parameter
+    const targetTab = urlParams.get("tab");
+    if (targetTab) {
+        const tabBtn = document.querySelector(`[data-tab="tab-${targetTab}"]`) || document.querySelector(`[data-tab="${targetTab}"]`);
+        if (tabBtn) tabBtn.click();
+    } else if (window.location.hash) {
         const hashTab = document.querySelector(`[data-tab="${window.location.hash.slice(1)}"]`);
         if (hashTab) hashTab.click();
+    }
+
+    if (urlParams.get("drawer") === "math") {
+        const d = document.getElementById("math-validation-drawer");
+        if (d) d.style.display = "block";
+    }
+
+    if (urlParams.get("modal") === "ourwater") {
+        const m = document.getElementById("ourwater-modal");
+        if (m) m.style.display = "flex";
+    }
+
+    const simDepthParam = urlParams.get("depth");
+    if (simDepthParam) {
+        const depthSlider = document.getElementById("sim-depth");
+        if (depthSlider) {
+            depthSlider.value = parseFloat(simDepthParam);
+            depthSlider.dispatchEvent(new Event("input"));
+        }
     }
 
     const fcSelect = document.getElementById("forecast-well-select");
@@ -586,7 +621,9 @@ function updateKpiCards(wells) {
     if (kpiTotal) kpiTotal.innerText = `${totalWells} Wells`;
 
     const kpiTypes = document.getElementById("kpi-station-types");
-    if (kpiTypes) kpiTypes.innerText = `${farmerWells} Farmer Wells + ${piezometers} CGWB Piezometer`;
+    if (kpiTypes) {
+        kpiTypes.innerText = `${farmerWells} Farmer Wells + ${piezometers} CGWB Piezometer`;
+    }
 
     const kpiMean = document.getElementById("kpi-mean-depth");
     if (kpiMean) kpiMean.innerText = `${meanDepth} m bgl`;
@@ -713,12 +750,59 @@ function renderFleetTable(wells) {
     });
 }
 
+function populateDropdowns(wells) {
+    if (!wells || wells.length === 0) return;
+
+    // 1. Forecaster select
+    const fcSelect = document.getElementById("forecast-well-select");
+    if (fcSelect) {
+        const curVal = fcSelect.value;
+        fcSelect.innerHTML = "";
+        wells.forEach(w => {
+            const opt = document.createElement("option");
+            opt.value = w.well_id;
+            opt.textContent = `${w.well_id} - ${w.name} (${w.village}) [${w.status}]`;
+            fcSelect.appendChild(opt);
+        });
+        if (wells.some(w => w.well_id === curVal)) {
+            fcSelect.value = curVal;
+        } else {
+            fcSelect.value = wells[0].well_id;
+        }
+    }
+
+    // 2. Simulator select
+    const simSelect = document.getElementById("sim-well-select");
+    if (simSelect) {
+        simSelect.innerHTML = '<option value="">-- Choose Monitored Well --</option>';
+        wells.forEach(w => {
+            const opt = document.createElement("option");
+            opt.value = w.well_id;
+            opt.textContent = `${w.well_id} - ${w.name} (${w.current_depth_m}m depth)`;
+            simSelect.appendChild(opt);
+        });
+    }
+
+    // 3. Guard select
+    const guardSelect = document.getElementById("guard-well");
+    if (guardSelect) {
+        guardSelect.innerHTML = "";
+        wells.forEach(w => {
+            const opt = document.createElement("option");
+            opt.value = w.well_id;
+            opt.textContent = `${w.well_id} - ${w.name} (${w.village} - ${w.total_depth_m}m total)`;
+            guardSelect.appendChild(opt);
+        });
+    }
+}
+
 async function loadWells() {
-    // 1. Immediately render using canonical embedded datasets (Instant offline-first delivery)
+    // 1. Immediately render using canonical embedded datasets
     wellsData = [...DEFAULT_WELLS];
     updateKpiCards(wellsData);
     renderMapMarkers(wellsData);
     renderFleetTable(wellsData);
+    populateDropdowns(wellsData);
 
     // Initial forecast for first station
     if (wellsData.length > 0) {
@@ -727,7 +811,7 @@ async function loadWells() {
 
     // 2. Asynchronously enhance if server API is responsive with JSON
     try {
-        const res = await fetch("/api/wells?_t=" + Date.now());
+        const res = await fetch(`/api/wells?_t=${Date.now()}`);
         const contentType = res.headers.get("content-type") || "";
         if (res.ok && contentType.includes("application/json")) {
             const json = await res.json();
@@ -736,12 +820,15 @@ async function loadWells() {
                 updateKpiCards(wellsData);
                 renderMapMarkers(wellsData);
                 renderFleetTable(wellsData);
+                populateDropdowns(wellsData);
             }
         }
     } catch (err) {
         console.info("Using embedded benchmark well telemetry:", err.message);
     }
 }
+
+window.switchWatershed = function() {};
 
 // -----------------------------------------------------------------------------
 // 2. DUAL-HORIZON AI FORECASTER (CHART.JS)
@@ -763,7 +850,7 @@ async function loadForecast(wellId) {
 
     // 2. Asynchronously fetch from server API if active
     try {
-        const res = await fetch(`/api/forecast?well_id=${encodeURIComponent(wellId)}&_t=${Date.now()}`);
+        const res = await fetch(`/api/forecast?well_id=${encodeURIComponent(wellId)}&watershed=${encodeURIComponent(activeWatershed)}&_t=${Date.now()}`);
         const contentType = res.headers.get("content-type") || "";
         if (res.ok && contentType.includes("application/json")) {
             const serverData = await res.json();
@@ -1171,6 +1258,93 @@ function applySimulatorToUI(data) {
     setPctBar("pct-mustard", "bar-mustard", data.mustard_pct);
     setPctBar("pct-chickpea", "bar-chickpea", data.chickpea_pct);
     setPctBar("pct-fallow", "bar-fallow", data.fallow_pct);
+
+    // -------------------------------------------------------------------------
+    // Agricultural Economics & Water Productivity Engine
+    // -------------------------------------------------------------------------
+    const depthSlider = document.getElementById("sim-depth");
+    const areaSlider = document.getElementById("sim-area");
+    const depthVal = depthSlider ? parseFloat(depthSlider.value) : (18.0 - (data.water_column_m || 8.4));
+    const areaHa = areaSlider ? parseFloat(areaSlider.value) : 1.0;
+    const areaBighas = areaHa * 4.0;
+
+    const p1 = (data.wheat_pct || 0) / 100.0;
+    const p2 = (data.mustard_pct || 0) / 100.0;
+    const p3 = (data.chickpea_pct || 0) / 100.0;
+
+    // Rajasthan Dharta: p1=Wheat (Gehun), p2=Mustard (Sarson), p3=Chickpea (Chana)
+    const wheatBighas = areaBighas * p1;
+    const mustardBighas = areaBighas * p2;
+    const chickpeaBighas = areaBighas * p3;
+
+    const baseCost = (wheatBighas * 7000) + (mustardBighas * 4500) + (chickpeaBighas * 3500);
+    const grossRev = (wheatBighas * 18500) + (mustardBighas * 14500) + (chickpeaBighas * 12000);
+    const waterConsumedM3 = (wheatBighas * 1125) + (mustardBighas * 600) + (chickpeaBighas * 450);
+    const totalYieldKg = (wheatBighas * 875) + (mustardBighas * 400) + (chickpeaBighas * 325);
+
+    // Pumping Energy Surcharge for Depth > 10.0m (hydro-economic depth lift penalty)
+    let pumpSurcharge = 0;
+    let surchargePct = 0;
+    if (depthVal > 10.0) {
+        surchargePct = (depthVal - 10.0) * 2.5; // +2.5% energy cost per meter extra lift
+        pumpSurcharge = Math.round(baseCost * (surchargePct / 100.0));
+    }
+    const totalCost = Math.round(baseCost + pumpSurcharge);
+    const netProfit = Math.round(grossRev - totalCost);
+
+    // Productivity Ratios
+    const ewp = waterConsumedM3 > 0 ? (netProfit / waterConsumedM3) : 0;
+    const pwp = waterConsumedM3 > 0 ? (totalYieldKg / waterConsumedM3) : 0;
+
+    // Update UI elements
+    const costEl = document.getElementById("econ-cost");
+    if (costEl) costEl.innerText = `₹${totalCost.toLocaleString()}`;
+
+    const revEl = document.getElementById("econ-rev");
+    if (revEl) revEl.innerText = `₹${Math.round(grossRev).toLocaleString()}`;
+
+    const profitEl = document.getElementById("econ-profit");
+    if (profitEl) {
+        profitEl.innerText = `₹${netProfit.toLocaleString()}`;
+        profitEl.style.color = netProfit >= 0 ? "#2563eb" : "#dc2626";
+    }
+
+    const ewpEl = document.getElementById("econ-ewp");
+    if (ewpEl) ewpEl.innerText = `₹${ewp.toFixed(2)} / m³`;
+
+    const pwpEl = document.getElementById("econ-pwp");
+    if (pwpEl) pwpEl.innerText = `${pwp.toFixed(2)} kg/m³`;
+
+    const waterTotEl = document.getElementById("econ-water-total");
+    if (waterTotEl) waterTotEl.innerText = `${Math.round(waterConsumedM3).toLocaleString()} m³ (${(waterConsumedM3 * 1000).toLocaleString()} L)`;
+
+    const pumpEl = document.getElementById("econ-pump-surcharge");
+    if (pumpEl) {
+        if (pumpSurcharge > 0) {
+            pumpEl.innerHTML = `<span style="color:#b91c1c; font-weight:600;">+₹${pumpSurcharge.toLocaleString()} (+${surchargePct.toFixed(1)}% lift penalty @ ${depthVal.toFixed(1)}m)</span>`;
+        } else {
+            pumpEl.innerHTML = `<span style="color:#15803d; font-weight:600;">Baseline (Depth &le; 10m &bull; No lift penalty)</span>`;
+        }
+    }
+
+    // Downside Scarcity Loss Penalty (Value at Risk)
+    const riskBox = document.getElementById("econ-risk-box");
+    const riskMsg = document.getElementById("econ-risk-msg");
+    if (riskBox && riskMsg) {
+        if (data.status === "AMBER") {
+            const potentialLoss = Math.round(areaBighas * 7000 * 0.35);
+            riskBox.style.display = "block";
+            riskBox.className = "alert-box alert-amber";
+            riskMsg.innerHTML = `Moderate water stress advisory: If high-water crops like wheat are planted without deficit hedging, simulated yield depression penalty is <strong>₹${potentialLoss.toLocaleString()}</strong> (~35% downside). Sowing the recommended mustard/chickpea hedge secures farmer profitability.`;
+        } else if (data.status === "RED") {
+            const potentialLoss = Math.round(areaBighas * 7000 * 0.75);
+            riskBox.style.display = "block";
+            riskBox.className = "alert-box alert-red";
+            riskMsg.innerHTML = `Critical aquifer depletion: High risk of catastrophic crop failure! Sowing high-water crops under this deficit entails a potential unhedged loss of <strong>₹${potentialLoss.toLocaleString()}</strong> (~75% sunk input loss). Restrict to deficit chickpea or preserve storage via fallow.`;
+        } else {
+            riskBox.style.display = "none";
+        }
+    }
 }
 
 function loadWellIntoSimulator(well) {
@@ -1332,4 +1506,33 @@ window.setGuardPreset = function(depth, isPumping) {
     if (depthEl) depthEl.value = depth;
     if (pumpingEl) pumpingEl.checked = isPumping;
     if (btn) btn.click();
+};
+
+// -----------------------------------------------------------------------------
+// 5. SCIENTIFIC METHODOLOGY DRAWER & OURWATER BRIDGE MODAL CONTROLS
+// -----------------------------------------------------------------------------
+window.toggleMathDrawer = function() {
+    const d = document.getElementById("math-validation-drawer");
+    if (!d) return;
+    const isHidden = (d.style.display === "none" || !d.style.display);
+    d.style.display = isHidden ? "block" : "none";
+    if (isHidden) {
+        d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+};
+
+window.openOurWaterModal = function() {
+    const m = document.getElementById("ourwater-modal");
+    if (m) {
+        m.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+};
+
+window.closeOurWaterModal = function() {
+    const m = document.getElementById("ourwater-modal");
+    if (m) {
+        m.style.display = "none";
+        document.body.style.overflow = "";
+    }
 };

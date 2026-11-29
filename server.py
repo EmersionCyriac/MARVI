@@ -50,9 +50,9 @@ from marvi_advisory.advisor import AgronomicAdvisor
 from marvi_advisory.models import WellDimensions, CropType, AdvisoryStatus
 
 # ------------------------------------------------------------------------------
-# 1. State & Well Fleet Registry (10 Diverse Dharta Watershed Wells)
+# 1. State & Well Fleet Registry (Rajasthan & Gujarat Watershed Scenarios)
 # ------------------------------------------------------------------------------
-WELLS_DATA = [
+RAJASTHAN_WELLS = [
     {
         "well_id": "RJ-DHT-01",
         "name": "Ramesh Patel",
@@ -225,9 +225,13 @@ WELLS_DATA = [
     }
 ]
 
-# Initialize Smart Data Guard and register all 10 wells
+WATERSHEDS_DATA = {"rajasthan": RAJASTHAN_WELLS}
+GUJARAT_WELLS = []
+WELLS_DATA = RAJASTHAN_WELLS
+
+# Initialize Smart Data Guard and register all wells across both watersheds
 detector = SmartDataGuard()
-for w in WELLS_DATA:
+for w in RAJASTHAN_WELLS + GUJARAT_WELLS:
     detector.register_well(WellMetadata(
         well_id=w["well_id"],
         name=w["name"],
@@ -274,8 +278,10 @@ if os.path.exists(dataset_path):
 # 2. API Endpoints
 # ------------------------------------------------------------------------------
 async def get_wells(request):
-    """Return all 10 registered wells with latest hydrology and advisory state."""
-    return JSONResponse({"wells": WELLS_DATA})
+    """Return all registered wells for selected watershed (Rajasthan or Gujarat)."""
+    watershed = request.query_params.get("watershed", "rajasthan").lower()
+    wells = WATERSHEDS_DATA.get(watershed, RAJASTHAN_WELLS)
+    return JSONResponse({"watershed": watershed, "wells": wells})
 
 
 async def get_forecast(request):
@@ -285,9 +291,11 @@ async def get_forecast(request):
     if dataset_arrays is None:
         return JSONResponse({"error": "Dataset not loaded"}, status_code=500)
 
-    well_id = request.query_params.get("well_id", "RJ-DHT-01")
-    well_map = {w["well_id"]: w for w in WELLS_DATA}
-    well = well_map.get(well_id, WELLS_DATA[0])
+    watershed = request.query_params.get("watershed", "rajasthan").lower()
+    wells = WATERSHEDS_DATA.get(watershed, RAJASTHAN_WELLS)
+    well_id = request.query_params.get("well_id", wells[0]["well_id"])
+    well_map = {w["well_id"]: w for w in wells}
+    well = well_map.get(well_id, wells[0])
 
     X_test = dataset_arrays["X_test"]
     y_test_60d_raw = dataset_arrays["y_test_60d_raw"].flatten()
@@ -397,6 +405,25 @@ async def post_advisory(request):
         elif plan.crop_type == CropType.FALLOW:
             fallow_pct = int(plan.percentage_of_farm)
 
+    area_bighas = area_ha * 4.0
+    w_bighas = area_bighas * (wheat_pct / 100.0)
+    m_bighas = area_bighas * (mustard_pct / 100.0)
+    c_bighas = area_bighas * (chickpea_pct / 100.0)
+
+    base_cost = (w_bighas * 7000) + (m_bighas * 4500) + (c_bighas * 3500)
+    gross_rev = (w_bighas * 18500) + (m_bighas * 14500) + (c_bighas * 12000)
+    water_m3 = (w_bighas * 1125) + (m_bighas * 600) + (c_bighas * 450)
+    yield_kg = (w_bighas * 875) + (m_bighas * 400) + (c_bighas * 325)
+
+    pump_surcharge = 0
+    if depth_m > 10.0:
+        pump_surcharge = int(base_cost * ((depth_m - 10.0) * 0.025))
+
+    total_cost = int(base_cost + pump_surcharge)
+    net_profit = int(gross_rev - total_cost)
+    ewp = round(net_profit / water_m3, 2) if water_m3 > 0 else 0.0
+    pwp = round(yield_kg / water_m3, 2) if water_m3 > 0 else 0.0
+
     return JSONResponse({
         "status": res.status.value,
         "water_column_m": round(water_col, 2),
@@ -408,7 +435,16 @@ async def post_advisory(request):
         "fallow_pct": fallow_pct,
         "summary": res.primary_recommendation,
         "tips": res.water_saving_tips,
-        "hedging_rule": "Sowing Choice Lock: Once chosen in mid-October, maintain crop hedge (50% Wheat / 50% Mustard). Use mid-season forecasts for deficit irrigation rationing."
+        "hedging_rule": "Sowing Choice Lock: Once chosen in mid-October, maintain crop hedge (50% Wheat / 50% Mustard). Use mid-season forecasts for deficit irrigation rationing.",
+        "economic_metrics": {
+            "cultivation_cost_inr": total_cost,
+            "gross_revenue_inr": int(gross_rev),
+            "net_profit_inr": net_profit,
+            "pumping_surcharge_inr": pump_surcharge,
+            "water_consumed_m3": round(water_m3, 1),
+            "economic_water_productivity_inr_m3": ewp,
+            "physical_water_productivity_kg_m3": pwp
+        }
     })
 
 

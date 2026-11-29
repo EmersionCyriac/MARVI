@@ -7,7 +7,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from server import WELLS_DATA, get_wells
+from server import WELLS_DATA, RAJASTHAN_WELLS, get_wells
 from starlette.applications import Starlette
 from starlette.routing import Route
 
@@ -18,7 +18,7 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
-        response = {"wells": WELLS_DATA}
+        response = {"watershed": "rajasthan", "wells": RAJASTHAN_WELLS}
         self.wfile.write(json.dumps(response).encode("utf-8"))
 
 
