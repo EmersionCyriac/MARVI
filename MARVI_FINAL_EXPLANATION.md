@@ -75,7 +75,25 @@ Even when the AI predicts plenty of water, it **never** advises a farmer to plan
 
 ---
 
-## 4. Where Did the Data Come From?
+
+---
+
+## 4. How Does the Well Color System Work? (Traffic-Light Crop Allocations)
+
+The system assigns every well a simple **Traffic-Light Color (🟢 Green, 🟡 Amber, 🔴 Red)** based on the remaining saturated water column (the distance between the water table and the well bottom):
+
+| Status Color | Remaining Water Column | Aquifer Health | Recommended Crop Allocation | Farmer Guidance |
+| :---: | :---: | :---: | :---: | :--- |
+| **🟢 GREEN**<br>*(Safe)* | **Over 4.5 meters**<br>*(Depth < 11m)* | **Robust Storage** | **75% Wheat<br>25% Mustard**<br>*(0% Chickpea / 0% Fallow)* | Aquifer is secure. Safe to cultivate high-value Wheat, paired with 25% Mustard as a price diversification hedge. |
+| **🟡 AMBER**<br>*(Caution / Alert)* | **2.5 to 4.5 meters**<br>*(Depth 11m – 14m)* | **Declining Storage** | **0% Wheat<br>80% Mustard<br>20% Chickpea** | High danger of well drying up in February during wheat flowering. **Zero wheat.** Shift to low-water Mustard and drought-hardy Chickpea. |
+| **🔴 RED**<br>*(Critical Stress)* | **Under 2.5 meters**<br>*(Depth > 14m)* | **Severe Drought Risk** | **0% Wheat<br>0% Mustard<br>40-50% Chickpea<br>50-60% Fallow** | **Critical alert.** Pump will suck air and fail. Do not plant high-water crops. Preserve remaining groundwater for household and livestock drinking. |
+
+### Where to See This in the Portal:
+1. **On the Watershed Map**: Every well pin pulses with its color (🟢 6 Safe, 🟡 3 Alert, 🔴 1 Stress across Dharta).
+2. **In the Agronomic Simulator**: As you slide the water depth, the top badge dynamically flips between `GREEN`, `AMBER`, and `RED`, and the crop allocation progress bars shift in real-time.
+3. **Quick Presets**: You can click the 3 preset buttons (*Good Monsoon: 6.5m*, *Normal Season: 10.5m*, *Drought Stress: 15.5m*) to test each color instantly.
+
+## 5. Where Did the Data Come From?
 
 The AI was trained on real-world measurements from the **Dharta Watershed** (near Udaipur, Rajasthan):
 
@@ -95,7 +113,7 @@ The AI was trained on real-world measurements from the **Dharta Watershed** (nea
 
 ---
 
-## 5. How Accurate Is It?
+## 6. How Accurate Is It?
 
 We tested the AI on **2 full years of future data** that the model had never seen during training:
 
@@ -108,7 +126,7 @@ In groundwater science, predicting water depth 2 to 3 months into the future wit
 
 ---
 
-## 6. How Can It Predict the Unseen Future?
+## 7. How Can It Predict the Unseen Future?
 
 People often ask:
 *“If the AI hasn't seen next year's rainfall yet, how can it predict future water levels?”*
@@ -128,7 +146,7 @@ Here is why it works:
 
 ---
 
-## 7. Why Is the OurWater Connection Built Into the Design?
+## 8. Why Is the OurWater Connection Built Into the Design?
 
 **Are we streaming live data from OurWater right now?**
 No. The live OurWater production servers are restricted and require bilateral partner permissions and API keys under the upcoming project phase. Right now, Smart MARVI runs and validates on the **real 9-year historical MARVI field dataset** (452 consecutive weekly measurements collected by Bhujal Jankaars in Dharta) and the government CGWB piezometer records.
@@ -141,7 +159,7 @@ For the **Maitri proposal**, reviewers need to see that Smart MARVI is not an is
 
 ---
 
-## 8. How Reliable Is It in Real Life? (Safety Guardrails)
+## 9. How Reliable Is It in Real Life? (Safety Guardrails)
 
 To make sure a farmer’s family and income are never put at risk by an AI glitch, the system has 3 built-in safety nets:
 
@@ -154,7 +172,7 @@ To make sure a farmer’s family and income are never put at risk by an AI glitc
 
 ---
 
-## 9. Summary Table (Everything in 1 Minute)
+## 10. Summary Table (Everything in 1 Minute)
 
 | Question | Answer |
 | :--- | :--- |
