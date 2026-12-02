@@ -6,6 +6,7 @@ Unified Web Interface integrating:
 3. Farmer Agronomic Advisor & 'What-If' Crop Planning Simulator
 4. Smart Data Guard (EKF) Field Ingestion & Anomaly Detection
 """
+import json
 import os
 import sys
 import math
@@ -53,40 +54,21 @@ st.markdown("""
 
 @st.cache_resource
 def load_guard():
-    """Initialize Smart Data Guard with Dharta watershed wells."""
+    """Initialize Smart Data Guard with verified GoI NWDP watershed stations."""
     detector = SmartDataGuard()
-    detector.register_well(WellMetadata(
-        well_id="RJ-DHT-01",
-        name="Ramesh Patel",
-        village="Dharta",
-        latitude=24.5854,
-        longitude=73.7125,
-        total_depth_meters=18.0
-    ))
-    detector.register_well(WellMetadata(
-        well_id="RJ-DHT-02",
-        name="Suresh Meena",
-        village="Dharta East",
-        latitude=24.5890,
-        longitude=73.7180,
-        total_depth_meters=18.0
-    ))
-    detector.register_well(WellMetadata(
-        well_id="RJ-DHT-03",
-        name="Kalu Ram",
-        village="Dharta South",
-        latitude=24.5790,
-        longitude=73.7090,
-        total_depth_meters=16.0
-    ))
-    detector.register_well(WellMetadata(
-        well_id="Bhinder_Pz_1",
-        name="CGWB Gov Piezometer",
-        village="Bhinder",
-        latitude=24.5075,
-        longitude=74.1667,
-        total_depth_meters=20.0
-    ))
+    wells_file = os.path.join(BASE_DIR, "data", "marvi_wells_real.json")
+    if os.path.exists(wells_file):
+        with open(wells_file, "r", encoding="utf-8") as f:
+            for w in json.load(f).get("wells", []):
+                detector.register_well(WellMetadata(
+                    well_id=w["well_id"],
+                    name=w["name"],
+                    village=w["village"],
+                    latitude=w["lat"],
+                    longitude=w["lon"],
+                    total_depth_meters=float(w["total_depth_m"]),
+                    diameter_meters=float(w.get("diameter_m") or 2.5),
+                ))
     return detector
 
 
@@ -99,7 +81,7 @@ def load_model():
     model_path = os.path.join(BASE_DIR, "models", "marvi_lstm_dharta.pt")
     if not os.path.exists(model_path):
         return None
-    model = MARVILSTM(input_dim=6, hidden_dim=64, num_layers=2, dropout=0.2)
+    model = MARVILSTM(input_dim=20, hidden_dim=48, num_layers=2, dropout=0.30)
     model.load_state_dict(torch.load(model_path, weights_only=True))
     model.eval()
     return model
@@ -107,8 +89,8 @@ def load_model():
 
 @st.cache_resource
 def load_dataset():
-    """Load prepared training/testing tensors into memory."""
-    dataset_path = os.path.join(BASE_DIR, "data", "dataset_dharta_lstm.npz")
+    """Load verified real training/testing tensors into memory."""
+    dataset_path = os.path.join(BASE_DIR, "data", "dataset_marvi_real_lstm.npz")
     if os.path.exists(dataset_path):
         data = np.load(dataset_path)
         return {k: data[k] for k in data.files}
@@ -130,10 +112,10 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("### 📊 System Status")
 st.sidebar.success("🛡️ Smart Data Guard: Active (EKF)")
 if model is not None:
-    st.sidebar.success("🧠 LSTM AI Model: Loaded (R² = 0.92)")
+    st.sidebar.success("🧠 LSTM + Ridge + GBR Model: Loaded (60d R² = 0.893 | 90d R² = 0.783)")
 else:
     st.sidebar.warning("🧠 LSTM Model: Checkpoint Pending")
-st.sidebar.info("🇮🇳 NWDP Indian Portal: Synced (Bhinder Pz)")
+st.sidebar.info("🇮🇳 GoI NWDP Portal: Verified (18 Stations)")
 
 # App Tabs
 tab1, tab2, tab3, tab4 = st.tabs([
@@ -148,22 +130,30 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # TAB 1: Village Watershed Map & Well Fleet Overview
 # ==============================================================================
 with tab1:
-    st.header("🗺️ Dharta Watershed Monitoring Network")
-    st.markdown("Community-monitored farmer wells in Dharta and Central Ground Water Board (CGWB) telemetry.")
+    st.header("🗺️ Dharta & Bhinder Basin Monitoring Network")
+    st.markdown("100% Real GoI NWDP (CGWB + Rajasthan GWD) & ERA5-Land Telemetry.")
+
+    with open(os.path.join(BASE_DIR, "data", "marvi_wells_real.json"), "r", encoding="utf-8") as _wf:
+        wells_data = [
+            {
+                "well_id": w["well_id"],
+                "name": w["name"],
+                "lat": w["lat"],
+                "lon": w["lon"],
+                "depth": w["current_depth_m"],
+                "total_depth": w["total_depth_m"],
+                "status": w["status"],
+                "crop": w["recommended_crop"],
+            }
+            for w in json.load(_wf).get("wells", [])
+        ]
 
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Monitored Wells", "4 Stations", "100% Active")
-    col2.metric("Mean Water Depth", "10.4 m bgl", "-0.8m this week")
-    col3.metric("Aquifer Storage Status", "Moderate (Amber)", "Post-Monsoon")
-    col4.metric("Bhujal Jankaars", "12 Volunteers", "Weekly Sundays")
+    col1.metric("Monitored Stations", f"{len(wells_data)} Stations", "GoI NWDP Real")
+    col2.metric("Mean Water Depth", f"{np.mean([w['depth'] for w in wells_data]):.1f} m bgl", "Observed")
+    col3.metric("Red / Amber Alert", f"{sum(1 for w in wells_data if w['status'] in ('RED','AMBER'))} Stations", "Rabi Gate")
+    col4.metric("Verified Scope", "92 Villages", "342 DW Scenes")
 
-    # Map Data
-    wells_data = [
-        {"well_id": "RJ-DHT-01", "name": "Ramesh Patel", "lat": 24.5854, "lon": 73.7125, "depth": 9.6, "total_depth": 18.0, "status": "GREEN", "crop": "Wheat (75%) + Mustard (25%)"},
-        {"well_id": "RJ-DHT-02", "name": "Suresh Meena", "lat": 24.5890, "lon": 73.7180, "depth": 14.8, "total_depth": 18.0, "status": "AMBER", "crop": "Mustard (80%) + Chickpea (20%)"},
-        {"well_id": "RJ-DHT-03", "name": "Kalu Ram", "lat": 24.5790, "lon": 73.7090, "depth": 10.2, "total_depth": 16.0, "status": "GREEN", "crop": "Wheat (75%) + Mustard (25%)"},
-        {"well_id": "Bhinder_Pz_1", "name": "CGWB Gov Piezometer", "lat": 24.5075, "lon": 74.1667, "depth": 12.8, "total_depth": 20.0, "status": "GREEN", "crop": "Government Baseline"}
-    ]
     df_wells = pd.DataFrame(wells_data)
 
     color_map = {"GREEN": "#2E7D32", "AMBER": "#F57F17", "RED": "#C62828"}
@@ -210,26 +200,25 @@ with tab2:
 
     if dataset is not None and model is not None:
         X_test = dataset["X_test"]
+        cur_test = dataset["cur_test"]
         y_test_60d_raw = dataset["y_test_60d_raw"].flatten()
         y_test_90d_raw = dataset["y_test_90d_raw"].flatten()
-        dates = dataset["dates"]
-        split_idx = int(dataset["split_idx"])
-        test_dates = dates[split_idx:]
+        test_dates = dataset["dates_test"]
 
-        min_60d = float(dataset["y_train_60d_raw"].min())
-        scale_60d = float(dataset["y_train_60d_raw"].max()) - min_60d
-        min_90d = float(dataset["y_train_90d_raw"].min())
-        scale_90d = float(dataset["y_train_90d_raw"].max()) - min_90d
+        s60_mean = float(dataset["s60_mean"][0])
+        s60_scale = float(dataset["s60_scale"][0])
+        s90_mean = float(dataset["s90_mean"][0])
+        s90_scale = float(dataset["s90_scale"][0])
 
         seq_idx = st.slider("Select Historical Forecast Anchor Date", 0, len(X_test) - 1, len(X_test) - 1)
         anchor_date = str(test_dates[seq_idx])[:10]
 
-        # Model Inference
+        # Model Inference (residual + current depth)
         x_seq = torch.tensor(X_test[seq_idx:seq_idx + 1], dtype=torch.float32)
         with torch.no_grad():
             p60_s, p90_s = model(x_seq)
-            pred_60d = float((p60_s.item() * scale_60d) + min_60d)
-            pred_90d = float((p90_s.item() * scale_90d) + min_90d)
+            pred_60d = float(cur_test[seq_idx] + (p60_s.item() * s60_scale) + s60_mean)
+            pred_90d = float(cur_test[seq_idx] + (p90_s.item() * s90_scale) + s90_mean)
 
         true_60d = float(y_test_60d_raw[seq_idx])
         true_90d = float(y_test_90d_raw[seq_idx])
@@ -249,12 +238,8 @@ with tab2:
             f"True: {true_90d:.2f} m (Err: {err_90d:+.2f} m)"
         )
 
-        # Plotly Time-Series Visualization
-        # Construct timeline: past 8 weeks (-8 to 0), +8 weeks (+60d), +12 weeks (+90d)
         t_past = [-8 + i for i in range(1, 9)]
-        # Scaled feature 0 is approximately gwl
-        gwl_past_scaled = X_test[seq_idx, :, 0]
-        gwl_past = (gwl_past_scaled * scale_60d) + min_60d
+        gwl_past = dataset["X_test_raw"][seq_idx, :, 0]
 
         fig = go.Figure()
 
@@ -394,7 +379,7 @@ with tab4:
 
     with g_col1:
         st.subheader("Field Measurement Entry")
-        test_well_id = st.selectbox("Select Target Well", ["RJ-DHT-01", "RJ-DHT-02", "RJ-DHT-03", "Bhinder_Pz_1"])
+        test_well_id = st.selectbox("Select Target Station", [w["well_id"] for w in wells_data])
         test_depth = st.number_input("Enter Sounder Tape Depth (meters)", -10.0, 50.0, 25.0, step=0.1, help="Try entering 25.0 to test decimal slip catching!")
         test_is_pumping = st.checkbox("Is Irrigation Pump Currently Running?", value=False)
         test_date = st.date_input("Measurement Date")

@@ -1,91 +1,68 @@
 #!/usr/bin/env python3
-"""Interactive demonstration of the MARVI Smart Data Guard with Extended Kalman Filter (EKF)."""
+"""Interactive Showcase for Smart Data Guard (Extended Kalman Filter) on real NWDP stations."""
+from datetime import datetime, timedelta
+import json
+import os
 import sys
-from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from marvi_guard.detector import SmartDataGuard
-from marvi_guard.mock_data import (
-    get_dharta_watershed_wells,
-    get_sample_history,
-    get_test_cases,
-)
-from marvi_guard.models import ValidationStatus
-
-# ANSI Colors for Terminal Output
-GREEN = "\033[92m"
-YELLOW = "\033[93m"
-RED = "\033[91m"
-BLUE = "\033[94m"
-CYAN = "\033[96m"
-MAGENTA = "\033[95m"
-BOLD = "\033[1m"
-RESET = "\033[0m"
+from marvi_guard.models import WellMetadata, WaterReading, HistoricalRecord
 
 
-def run_demo():
-    print(f"\n{BOLD}{CYAN}{'='*80}{RESET}")
-    print(f"{BOLD}{CYAN}      MARVI SMART DATA GUARD - ADAPTIVE EXTENDED KALMAN FILTER (EKF){RESET}")
-    print(f"{CYAN}   State-Space Velocity Tracking, Anomaly Gating & Cold-Trail Re-anchoring{RESET}")
-    print(f"{BOLD}{CYAN}{'='*80}{RESET}\n")
+def main():
+    wells_path = os.path.join("data", "marvi_wells_real.json")
+    with open(wells_path, "r", encoding="utf-8") as f:
+        wells = json.load(f)["wells"]
 
-    now = datetime(2026, 11, 16, 10, 0, 0)
-    wells = get_dharta_watershed_wells()
-    history = get_sample_history(now)
+    detector = SmartDataGuard()
+    for w in wells[:6]:
+        detector.register_well(
+            WellMetadata(
+                well_id=w["well_id"],
+                name=w["name"],
+                village=w["village"],
+                latitude=w["lat"],
+                longitude=w["lon"],
+                total_depth_meters=float(w["total_depth_m"]),
+                diameter_meters=float(w["diameter_m"]),
+            )
+        )
+        hist = [
+            HistoricalRecord(
+                timestamp=datetime.strptime(r["date"][:10], "%Y-%m-%d"),
+                depth_to_water_meters=float(r["depth_m"]),
+                rainfall_mm=float(r.get("rainfall_mm", 0.0)),
+            )
+            for r in w.get("seed_history", [])
+        ]
+        if hist:
+            detector.seed_history(w["well_id"], hist)
 
-    print(f"{BOLD}[1] Initializing Wells Registry (Dharta Watershed, Udaipur, Rajasthan):{RESET}")
-    for w in wells:
-        print(f"  • {BOLD}{w.well_id}{RESET}: {w.name} | Depth: {w.total_depth_meters}m | Pump: {w.has_motor_pump}")
+    print("=" * 72)
+    print("   SMART MARVI DATA GUARD (EKF) - VERIFIED NWDP STATION VALIDATION")
+    print("=" * 72)
 
-    print(f"\n{BOLD}[2] Seeding 4 Weeks of Baseline Readings into the EKF State Matrices...{RESET}")
-    guard = SmartDataGuard(wells)
-    for well_id, records in history.items():
-        guard.seed_history(well_id, records)
-        ekf = guard.ekf_store[well_id]
-        latest = records[-1]
-        print(f"  • {well_id} State: Depth = {ekf.x[0]:.2f}m | Velocity = {ekf.x[1]*100:.1f} cm/day | Status: Active EKF")
+    base = wells[0]
+    next_dt = datetime.strptime(base["latest_obs_date"], "%Y-%m-%d") + timedelta(days=7)
+    tests = [
+        ("Normal Observation", WaterReading(well_id=base["well_id"], timestamp=next_dt, depth_to_water_meters=round(base["current_depth_m"] + 0.1, 2), measured_by="Observer", is_pump_running=False)),
+        ("10x Decimal Slip Typo", WaterReading(well_id=base["well_id"], timestamp=next_dt, depth_to_water_meters=round(base["total_depth_m"] * 1.5, 1), measured_by="Volunteer", is_pump_running=False)),
+        ("Active Motor Pump", WaterReading(well_id="RJGW_7947", timestamp=datetime(2023, 11, 17), depth_to_water_meters=9.4, measured_by="Volunteer", is_pump_running=True)),
+        ("Negative Physical Error", WaterReading(well_id=base["well_id"], timestamp=next_dt, depth_to_water_meters=-1.2, measured_by="Volunteer", is_pump_running=False)),
+    ]
 
-    print(f"\n{BOLD}[3] Evaluating Live Incoming Crowdsourced Observations:{RESET}")
-    scenarios = get_test_cases(now)
-
-    for title, reading in scenarios:
-        print(f"\n{'-'*80}")
-        print(f"{BOLD}{BLUE}>>> {title}{RESET}")
-        print(f"    Well ID      : {BOLD}{reading.well_id}{RESET} | Observer: {reading.measured_by}")
-        print(f"    Input Depth  : {BOLD}{reading.depth_to_water_meters}m{RESET} | Pump Running: {reading.is_pump_running} | Rain: {reading.recent_rainfall_mm}mm")
-        print(f"    Timestamp    : {reading.timestamp.strftime('%Y-%m-%d')} | Notes: \"{reading.notes}\"")
-
-        result = guard.evaluate_reading(reading)
-
-        # Status Badge
-        if result.status == ValidationStatus.ACCEPTED:
-            badge = f"{GREEN}{BOLD}[ ✓ ACCEPTED ]{RESET}"
-        elif result.status == ValidationStatus.FLAGGED:
-            badge = f"{YELLOW}{BOLD}[ ⚠ FLAGGED FOR REVIEW ]{RESET}"
-        else:
-            badge = f"{RED}{BOLD}[ ✗ REJECTED ]{RESET}"
-
-        print(f"\n    Validation   : {badge}")
-        print(f"    Diagnosis    : {result.explanation}")
-
-        # Telemetry Block
-        if result.ekf_predicted_depth is not None:
-            reanchor_str = f" {MAGENTA}[RE-ANCHORED]{RESET}" if result.is_reanchored else ""
-            print(f"    {BOLD}EKF Telemetry:{RESET} Predicted = {result.ekf_predicted_depth}m (±{result.ekf_confidence_band}m) | "
-                  f"Z-Score = {result.ekf_z_score}σ | Rate = {result.ekf_velocity_m_per_day*100 if result.ekf_velocity_m_per_day else 0.0:.1f} cm/day{reanchor_str}")
-
-        if result.suggested_correction is not None:
-            print(f"    {BOLD}{CYAN}Suggested Fix: Did volunteer mean {result.suggested_correction}m?{RESET}")
-
-        if result.flags:
-            print("    Triggered Flags:")
-            for flag in result.flags:
-                color = RED if flag.severity == "ERROR" else YELLOW
-                print(f"      - {color}[{flag.code}]{RESET} {flag.message}")
-
-    print(f"\n{BOLD}{CYAN}{'='*80}{RESET}")
-    print(f"{GREEN}{BOLD}✓ Adaptive EKF Engine Operational! High precision across seasons, weekly cycles & long gaps.{RESET}")
-    print(f"{BOLD}{CYAN}{'='*80}{RESET}\n")
+    for label, r in tests:
+        res = detector.evaluate_reading(r)
+        print(f"\n[{label}] well={r.well_id} reading={r.depth_to_water_meters}m pump={r.is_pump_running}")
+        print(f"  Status      : {res.status.name}")
+        print(f"  Explanation : {res.explanation}")
+        if res.suggested_correction is not None:
+            print(f"  Correction  : {res.suggested_correction:.2f} m")
+        if res.ekf_predicted_depth is not None:
+            print(f"  EKF Pred    : {res.ekf_predicted_depth:.2f} m (Z={res.ekf_z_score:.2f})")
 
 
 if __name__ == "__main__":
-    run_demo()
+    main()

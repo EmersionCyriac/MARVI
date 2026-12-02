@@ -1,23 +1,31 @@
-from http.server import BaseHTTPRequestHandler
-import json
+"""Vercel ASGI entrypoint for Smart MARVI API Dispatcher."""
 import os
 import sys
+from urllib.parse import parse_qs, unquote, urlencode
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
-from server import WELLS_DATA
-from server import app as starlette_app
-
-
-class handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.end_headers()
-        self.wfile.write(json.dumps({"wells": WELLS_DATA}).encode("utf-8"))
+from server import app as _inner_app
 
 
-app = starlette_app
+class VercelRewriteMiddleware:
+    """Restore original /api/<route> ASGI path from vercel.json __path__ rewrite param."""
+
+    def __init__(self, inner_app):
+        self.inner_app = inner_app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http":
+            qs = parse_qs(scope.get("query_string", b"").decode("utf-8"), keep_blank_values=True)
+            if "__path__" in qs:
+                raw_sub = unquote(qs.pop("__path__")[0]).lstrip("/")
+                clean_qs = urlencode([(k, v) for k, vals in qs.items() for v in vals]).encode("utf-8")
+                scope = dict(scope)
+                scope["path"] = f"/api/{raw_sub}" if raw_sub else "/api/"
+                scope["query_string"] = clean_qs
+        await self.inner_app(scope, receive, send)
+
+
+app = VercelRewriteMiddleware(_inner_app)

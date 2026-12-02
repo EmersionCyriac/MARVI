@@ -50,7 +50,7 @@ def test_process_cgwb_to_weekly():
             os.remove(temp_path)
 
 
-def test_cgwb_end_to_end_sequence_pipeline():
+def test_cgwb_end_to_end_sequence_pipeline(tmp_path):
     # Verify that a weekly CGWB dataframe flows through FeatureEngineer & SequenceBuilder
     dates = pd.date_range("2023-01-01", periods=30, freq="W-SUN")
     np.random.seed(42)
@@ -68,15 +68,11 @@ def test_cgwb_end_to_end_sequence_pipeline():
     assert "gwl_smooth_m" in df_features.columns
     assert "cum_monsoon_rain_mm" in df_features.columns
 
-    seq_builder = SequenceBuilder(data_dir="data", lookback_weeks=4, horizon_60d_weeks=4, horizon_90d_weeks=6)
+    seq_builder = SequenceBuilder(data_dir=str(tmp_path), lookback_weeks=4, horizon_60d_weeks=4, horizon_90d_weeks=6)
     test_npz = "test_seqs.npz"
     meta = seq_builder.build_dataset(df_features, train_ratio=0.7, save_filename=test_npz)
-    arrays = np.load(os.path.join("data", test_npz))
+    arrays = np.load(os.path.join(str(tmp_path), test_npz))
 
     assert arrays["X_train"].shape[1] == 4  # lookback
     assert arrays["y_train_60d"].ndim == 2  # scaled 2D array
     assert arrays["y_train_90d"].ndim == 2
-
-    # Clean up
-    if os.path.exists(os.path.join("data", test_npz)):
-        os.remove(os.path.join("data", test_npz))

@@ -70,10 +70,11 @@ def main():
 
     meta = seq_builder.build_dataset(
         df_features,
-        save_filename="dataset_cgwb_bhinder_lstm.npz"
+        save_filename="dataset_cgwb_bhinder_verify.npz"
     )
-    output_npz = os.path.join("data", "dataset_cgwb_bhinder_lstm.npz")
+    output_npz = os.path.join("data", "dataset_cgwb_bhinder_verify.npz")
     arrays = np.load(output_npz)
+    os.remove(output_npz)
 
     print("\n========================================================================")
     print("   NWDP INGESTION COMPLETE - OFFICIAL INDIAN GOVERNMENT DATASET READY")

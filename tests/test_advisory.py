@@ -105,3 +105,59 @@ def test_well_storage_volume_geometry(standard_well):
 
     assert pytest.approx(report.usable_water_storage_m3, rel=1e-2) == expected_vol
     assert pytest.approx(report.usable_water_storage_litres, rel=1e-2) == expected_vol * 1000.0
+
+
+def test_icar_economics_pumping_surcharge_and_water_productivity(standard_well):
+    advisor = AgronomicAdvisor()
+    # Baseline shallow scenario: mean seasonal lift = (6.5 + 12.5) / 2 = 9.5m <= 10m -> zero pumping surcharge
+    rep_shallow = advisor.generate_advisory(
+        well=standard_well,
+        current_water_depth_m=6.5,
+        pred_60d_depth_m=10.5,
+        pred_90d_depth_m=12.5,
+    )
+    em_s = rep_shallow.economic_metrics
+    assert em_s is not None
+    assert em_s.effective_lift_depth_m == 9.5
+    assert em_s.pumping_surcharge_inr == 0
+    # 75% Wheat (3 bigha) + 25% Mustard (1 bigha)
+    # Cost = 3*7000 + 1*4500 = 25500; Gross = 3*18500 + 1*14500 = 70000; Net = 44500
+    assert em_s.cultivation_cost_inr == 25500
+    assert em_s.gross_revenue_inr == 70000
+    assert em_s.net_profit_inr == 44500
+    # Water = 3*1125 + 1*600 = 3975 m3; Yield = 3*875 + 1*400 = 3025 kg
+    assert em_s.water_consumed_m3 == 3975.0
+    assert em_s.physical_water_productivity_kg_m3 == pytest.approx(3025.0 / 3975.0, abs=0.01)
+    assert em_s.economic_water_productivity_inr_m3 == pytest.approx(44500.0 / 3975.0, abs=0.01)
+    assert em_s.daily_recuperation_needed_m3_day == pytest.approx(3975.0 / 120.0, abs=0.02)
+
+    # Deep lift scenario on 31.5m Modi-like well: mean lift = (10.0 + 14.0) / 2 = 12.0m (+5% surcharge)
+    deep_well = WellDimensions(
+        well_id="TEST-DEEP",
+        total_depth_m=31.5,
+        radius_m=1.5,
+        pump_clearance_buffer_m=1.5,
+        farm_area_bighas=4.0,
+    )
+    rep_deep = advisor.generate_advisory(
+        well=deep_well,
+        current_water_depth_m=10.0,
+        pred_60d_depth_m=12.0,
+        pred_90d_depth_m=14.0,
+    )
+    em_d = rep_deep.economic_metrics
+    assert em_d is not None
+    assert em_d.effective_lift_depth_m == 12.0
+    expected_surcharge = int(round(25500 * ((12.0 - 10.0) * 0.025)))  # 5% of 25500 = 1275
+    assert em_d.pumping_surcharge_inr == expected_surcharge
+    assert em_d.cultivation_cost_inr == 25500 + expected_surcharge
+    assert em_d.net_profit_inr == 44500 - expected_surcharge
+
+    # RED Chickpea shifts EWP upward per drop vs Wheat-heavy GREEN portfolio
+    rep_red = advisor.generate_advisory(
+        well=standard_well,
+        current_water_depth_m=14.0,
+        pred_60d_depth_m=15.5,
+        pred_90d_depth_m=16.5,
+    )
+    assert rep_red.economic_metrics.economic_water_productivity_inr_m3 > em_d.economic_water_productivity_inr_m3

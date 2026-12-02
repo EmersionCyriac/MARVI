@@ -1,4 +1,4 @@
-# Virtual environments
+# Virtual environments & large raw archives
 bin
 lib
 lib64
@@ -6,6 +6,7 @@ include
 share
 etc
 exec
+data/raw/
 pyvenv.cfg
 .venv
 env

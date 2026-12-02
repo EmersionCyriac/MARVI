@@ -101,7 +101,7 @@ class EKFTemporalConsistencyRule:
         telemetry["predicted_depth"] = round(pred_depth, 2)
         telemetry["confidence_band"] = round(sigma_3, 2)
 
-        # Step 2: Handle Multi-Month Gap (Cold Trail)
+        # Step 2: Handle Multi-Month Gap (Cold Trail) while still honoring active pump checks
         if is_stale:
             telemetry["is_reanchored"] = True
             flags.append(FlagDetail(
@@ -110,14 +110,15 @@ class EKFTemporalConsistencyRule:
                          f"EKF velocity extrapolation paused. Re-anchoring well with current reading."),
                 severity="WARNING"
             ))
-            return flags, telemetry
 
-        # Step 3: Evaluate Measurement Mahalanobis Distance (Z-Score)
-        z_score, pred_d, conf_3, _ = ekf.evaluate_measurement(reading.depth_to_water_meters)
-        telemetry["z_score"] = round(z_score, 2)
-        telemetry["velocity"] = round(float(ekf.x[1]), 3)
+        # Step 3: Evaluate Measurement Mahalanobis Distance (Z-Score) when trail is fresh
+        z_score = 0.0
+        if not is_stale:
+            z_score, pred_d, conf_3, _ = ekf.evaluate_measurement(reading.depth_to_water_meters)
+            telemetry["z_score"] = round(z_score, 2)
+            telemetry["velocity"] = round(float(ekf.x[1]), 3)
 
-        # Case A: Active Pump Reported Running
+        # Case A: Active Pump Reported Running (applies even on cold-trail readings)
         if reading.is_pump_running:
             flags.append(FlagDetail(
                 code="WARN_PUMP_ACTIVE_DRAWDOWN",
@@ -126,7 +127,7 @@ class EKFTemporalConsistencyRule:
                          f"Remeasure 4–6 hours after pump shutdown."),
                 severity="WARNING"
             ))
-        elif z_score > 3.5:
+        elif not is_stale and z_score > 3.5:
             # Case B: Severe Statistical Velocity Violation
             flags.append(FlagDetail(
                 code="WARN_EKF_VELOCITY_VIOLATION",
@@ -134,7 +135,7 @@ class EKFTemporalConsistencyRule:
                          f"level ({pred_depth:.2f}m ± {sigma_3:.2f}m). Drop/rise rate exceeds physical velocity."),
                 severity="WARNING"
             ))
-        elif z_score > 2.0:
+        elif not is_stale and z_score > 2.0:
             # Case C: Moderate Statistical Deviation
             flags.append(FlagDetail(
                 code="WARN_EKF_STATISTICAL_DEVIATION",

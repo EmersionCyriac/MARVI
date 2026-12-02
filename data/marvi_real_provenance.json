@@ -1,0 +1,159 @@
+{
+  "generated_at_utc": "2026-12-02T06:03:45.017723+00:00",
+  "zero_synthetic_policy": true,
+  "watershed": "Dharta / Bhinder / Vallabhnagar / Udaipur Basin, Rajasthan",
+  "datasets": [
+    {
+      "layer": "6-Hourly Automated DWLR Telemetry (2021-2026)",
+      "source": "GoI NWDP Central Ground Water Board (CGWB) & Rajasthan Ground Water Dept (GWD)",
+      "stations": [
+        "Bhinder_Pz_1",
+        "Gadoli_1",
+        "RJGW_7916",
+        "RJGW_7948",
+        "RJGW_8097",
+        "RJGW_8145",
+        "RJGW_8214"
+      ],
+      "weekly_rows": 1560,
+      "date_range": [
+        "2021-03-21",
+        "2026-11-29"
+      ],
+      "status": "VERIFIED_REAL_TELEMETRY"
+    },
+    {
+      "layer": "Village Open Dug Well Rabi Series (2011-2023)",
+      "source": "Rajasthan Ground Water Department Manual Monitoring (sgwd_man_m_rj_11_24.csv)",
+      "nov_may_pairs": 1040,
+      "villages_covered": 92,
+      "status": "VERIFIED_REAL_DUGWELLS"
+    },
+    {
+      "layer": "30-Year Quarterly Rabi Benchmark (1994-2024)",
+      "source": "CGWB Rajasthan Manual Quarterly (Jan/May/Aug/Nov)",
+      "nov_jan_60d_pairs": 942,
+      "stations_covered": 63,
+      "status": "VERIFIED_REAL_CGWB_30YR"
+    },
+    {
+      "layer": "Climate, Soil Moisture & Rainfall",
+      "source": "ECMWF ERA5-Land (2015-2026-11-29 ET0 + Soil Moisture) + NASA POWER (2001-2026) + Rajasthan SW Daily Gauges",
+      "gauges": [
+        {
+          "Station": "Badgaon",
+          "annual_rain_mm": 731.25,
+          "n_years": 8,
+          "rainy_days_mean": 52.625
+        },
+        {
+          "Station": "Mavli",
+          "annual_rain_mm": 991.6666666666666,
+          "n_years": 9,
+          "rainy_days_mean": 54.0
+        },
+        {
+          "Station": "Udaipur Girwa",
+          "annual_rain_mm": 894.8888888888889,
+          "n_years": 9,
+          "rainy_days_mean": 57.666666666666664
+        },
+        {
+          "Station": "Vallabhnagar",
+          "annual_rain_mm": 821.5,
+          "n_years": 9,
+          "rainy_days_mean": 53.22222222222222
+        }
+      ],
+      "status": "VERIFIED_REAL_METEOROLOGY"
+    },
+    {
+      "layer": "Satellite Terrain & Dynamic Land Cover",
+      "source": "Copernicus DEM GLO-30_2024_1 (30m) & Google Dynamic World V1 (GOOGLE/DYNAMICWORLD/V1, 342 scenes 2025-11..2026-12 via GEE project mazha-516407)",
+      "stations_sampled": 19,
+      "status": "VERIFIED_REAL_EARTH_OBSERVATION"
+    }
+  ],
+  "raw_files_sha256": [
+    {
+      "filename": "cgwb_man_q_rj_21_25.csv",
+      "size_bytes": 76744,
+      "sha256": "82842a690674719fc491afed40b4e6b7adfd72619abf9b98223d26e7b3180190"
+    },
+    {
+      "filename": "cgwb_man_q_rj_26_30.csv",
+      "size_bytes": 243,
+      "sha256": "cc7824b6b3b72f9e9818f1ca4edab27eeb37b82d6af4092c9d7801d5389d03b6"
+    },
+    {
+      "filename": "cgwb_man_q_rj_91_20.csv",
+      "size_bytes": 703399,
+      "sha256": "4467ac5c2534a5cfaafa7c76f02b530a324d3188450634d2c9bcb02352802ee5"
+    },
+    {
+      "filename": "cgwb_tel_rj_21_25.csv",
+      "size_bytes": 1775445,
+      "sha256": "993f918eb1dc9a030f0162fb8ff2d0dfbd5699c46886ace48a08036930a0816b"
+    },
+    {
+      "filename": "cgwb_tel_rj_26_30.csv",
+      "size_bytes": 521374,
+      "sha256": "990fb4b8bccb46797d9e7ba9ef2620ea67a7d4f6adbbab735a02a6e47252b245"
+    },
+    {
+      "filename": "dharta_gee_eo_features.json",
+      "size_bytes": 4040,
+      "sha256": "92ca380c3ce697c48eb878283a75b7f3246fa06ef3a21cb46b86c0831c8331dc"
+    },
+    {
+      "filename": "era5_dharta_2015_2026.json",
+      "size_bytes": 3429170,
+      "sha256": "7f55cee0ad3b2a7daeb4c3dfc743bd3bb785d1f4573ad702ab3ab33f5d4b0eb0"
+    },
+    {
+      "filename": "nasa_power_dharta_2001_2026.json",
+      "size_bytes": 944895,
+      "sha256": "2fe02a7c980d8dcc6abfd115b83ad00c013bce5d11bdc7e19e84af42c373c3ed"
+    },
+    {
+      "filename": "rain_rj_1991_2020.csv",
+      "size_bytes": 3369243,
+      "sha256": "398225aa3847df57ca219ae09e5888a5afd9dbde611cb63f8587d4865e624989"
+    },
+    {
+      "filename": "rain_rj_21_25.csv",
+      "size_bytes": 690395,
+      "sha256": "fde854f125ee085c03e745d89ef270b9aa49e84e9fc7329706e7148f81b0e0b1"
+    },
+    {
+      "filename": "rain_rj_26_30.csv",
+      "size_bytes": 84624,
+      "sha256": "4d588e3a93da233b98e896d3257552d18d985829d31afb793ec315e4a85dc82a"
+    },
+    {
+      "filename": "sgwd_man_m_rj_11_24.csv",
+      "size_bytes": 2087318,
+      "sha256": "62a1c858343e0532603b84ab5b25a9741f81dc88caa267c42fd92319c3e9ebb9"
+    },
+    {
+      "filename": "sgwd_man_q_rj_21_25.csv",
+      "size_bytes": 608762,
+      "sha256": "dd5027d0470dcd691d9a675ac8ee6336814ae34e9d170595dc0af8730a3c2e85"
+    },
+    {
+      "filename": "sgwd_man_q_rj_91_20.csv",
+      "size_bytes": 1662503,
+      "sha256": "cd274b2efd65eabe95adf2823ed898832f630a817b84f4e742cc81249463b04d"
+    },
+    {
+      "filename": "sgwd_tel_rj_21_25.csv",
+      "size_bytes": 10708019,
+      "sha256": "64cbe2e6ee6bc350d9d3ae5f3a0bad9c1a37740d5c2ffc9204aecc70feb7df1d"
+    },
+    {
+      "filename": "sgwd_tel_rj_26_30.csv",
+      "size_bytes": 6055398,
+      "sha256": "3a998d9a4deaa54596921363d9972f140d03ed52fc0254eb2048dbaae2527a8f"
+    }
+  ]
+}

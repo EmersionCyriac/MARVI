@@ -1,0 +1,1403 @@
+{
+  "watershed": "dharta_udaipur_rajasthan",
+  "wells": [
+    {
+      "well_id": "RJGW_7948",
+      "name": "Bhatewer GWD Piezometer",
+      "village": "Bhatewer (Dharta North)",
+      "block": "Bhinder",
+      "well_type": "PZ",
+      "formation": "GNEISS",
+      "lat": 24.611379,
+      "lon": 74.010975,
+      "total_depth_m": 80.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 2.39,
+      "pred_60d_depth_m": 2.32,
+      "pred_90d_depth_m": 2.21,
+      "latest_obs_date": "2026-05-31",
+      "status": "GREEN",
+      "water_column_m": 77.61,
+      "water_column_90d_m": 77.79,
+      "stored_litres": 1348,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2026-05-31)",
+      "elev_m": 494.9,
+      "slope_deg": 1.09,
+      "dw_crops_pct": 22.9,
+      "dw_built_pct": 22.2,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2026-03-15",
+          "depth_m": 1.22,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-03-22",
+          "depth_m": 1.34,
+          "rainfall_mm": 1.3
+        },
+        {
+          "date": "2026-03-29",
+          "depth_m": 1.46,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-04-05",
+          "depth_m": 1.57,
+          "rainfall_mm": 2.8
+        },
+        {
+          "date": "2026-04-12",
+          "depth_m": 1.68,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-04-19",
+          "depth_m": 1.77,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-04-26",
+          "depth_m": 1.88,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-05-03",
+          "depth_m": 1.98,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-05-10",
+          "depth_m": 2.08,
+          "rainfall_mm": 6.7
+        },
+        {
+          "date": "2026-05-17",
+          "depth_m": 2.19,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-05-24",
+          "depth_m": 2.29,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-05-31",
+          "depth_m": 2.39,
+          "rainfall_mm": 2.4
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7947",
+      "name": "Bhatewer Community Dug Well",
+      "village": "Bhatewer (Dharta Core)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.61579,
+      "lon": 74.00918,
+      "total_depth_m": 19.5,
+      "diameter_m": 3.0,
+      "current_depth_m": 5.3,
+      "pred_60d_depth_m": 6.13,
+      "pred_90d_depth_m": 6.49,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 14.2,
+      "water_column_90d_m": 13.01,
+      "stored_litres": 81359,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 496.6,
+      "slope_deg": 1.75,
+      "dw_crops_pct": 13.4,
+      "dw_built_pct": 44.4,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 7.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 5.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 6.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 4.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 8.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 4.2,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 6.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 5.3,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7982",
+      "name": "Rundera Community Dug Well",
+      "village": "Rundera (Dharta East)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.6436,
+      "lon": 74.10189,
+      "total_depth_m": 22.7,
+      "diameter_m": 3.0,
+      "current_depth_m": 5.2,
+      "pred_60d_depth_m": 6.49,
+      "pred_90d_depth_m": 7.58,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 17.5,
+      "water_column_90d_m": 15.12,
+      "stored_litres": 96274,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 482.4,
+      "slope_deg": 1.74,
+      "dw_crops_pct": 20.7,
+      "dw_built_pct": 39.6,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 6.07,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 4.05,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 6.85,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 0.4,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 5.45,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 1.2,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 8.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 5.2,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7971",
+      "name": "Menar Community Dug Well",
+      "village": "Menar (Dharta Wetland Belt)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.60888,
+      "lon": 74.11232,
+      "total_depth_m": 25.0,
+      "diameter_m": 3.0,
+      "current_depth_m": 10.5,
+      "pred_60d_depth_m": 11.96,
+      "pred_90d_depth_m": 13.88,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 14.5,
+      "water_column_90d_m": 11.12,
+      "stored_litres": 68000,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 484.6,
+      "slope_deg": 1.47,
+      "dw_crops_pct": 30.7,
+      "dw_built_pct": 19.8,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 11.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 6.83,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 13.45,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 5.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 10.45,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 3.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 10.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 10.5,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7970",
+      "name": "Mavli Dangiyan Dug Well",
+      "village": "Mavli Dangiyan (Dharta South)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.57662,
+      "lon": 74.01194,
+      "total_depth_m": 11.8,
+      "diameter_m": 3.0,
+      "current_depth_m": 4.1,
+      "pred_60d_depth_m": 4.21,
+      "pred_90d_depth_m": 4.25,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 7.7,
+      "water_column_90d_m": 7.55,
+      "stored_litres": 42765,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 496.5,
+      "slope_deg": 1.89,
+      "dw_crops_pct": 16.7,
+      "dw_built_pct": 38.9,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 2.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 2.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 4.2,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 0.8,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 5.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 0.4,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 5.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 4.1,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7972",
+      "name": "Modi Open Dug Well",
+      "village": "Modi (Dharta West)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.58618,
+      "lon": 73.963231,
+      "total_depth_m": 31.5,
+      "diameter_m": 3.0,
+      "current_depth_m": 8.45,
+      "pred_60d_depth_m": 10.35,
+      "pred_90d_depth_m": 13.17,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 23.05,
+      "water_column_90d_m": 18.33,
+      "stored_litres": 118964,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 510.7,
+      "slope_deg": 1.35,
+      "dw_crops_pct": 33.3,
+      "dw_built_pct": 11.1,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 13.55,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 8.25,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 12.92,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 11.35,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 27.85,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 12.05,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 9.65,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 8.45,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7977",
+      "name": "Nawaniya Open Dug Well",
+      "village": "Nawaniya (Vallabhnagar)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.63673,
+      "lon": 74.05433,
+      "total_depth_m": 13.8,
+      "diameter_m": 3.0,
+      "current_depth_m": 4.8,
+      "pred_60d_depth_m": 5.35,
+      "pred_90d_depth_m": 5.59,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 9.0,
+      "water_column_90d_m": 8.21,
+      "stored_litres": 47430,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 491.5,
+      "slope_deg": 1.73,
+      "dw_crops_pct": 15.6,
+      "dw_built_pct": 43.1,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 6.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 3.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 6.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 2.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 9.1,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 4.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 5.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 4.8,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7979",
+      "name": "Neemri Community Dug Well",
+      "village": "Neemri (Bhinder Basin)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.530681,
+      "lon": 74.112119,
+      "total_depth_m": 16.0,
+      "diameter_m": 3.0,
+      "current_depth_m": 7.85,
+      "pred_60d_depth_m": 8.79,
+      "pred_90d_depth_m": 9.23,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 8.15,
+      "water_column_90d_m": 6.77,
+      "stored_litres": 37251,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 482.3,
+      "slope_deg": 3.58,
+      "dw_crops_pct": 14.9,
+      "dw_built_pct": 14.3,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 8.65,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 5.2,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 12.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 3.55,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 9.85,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 3.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 9.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 7.85,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_PURIYA",
+      "name": "Puriya Kheri Hard-Rock Dug Well",
+      "village": "Puriya Kheri (Bhinder North)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.7162,
+      "lon": 73.9812,
+      "total_depth_m": 18.0,
+      "diameter_m": 3.0,
+      "current_depth_m": 9.1,
+      "pred_60d_depth_m": 10.65,
+      "pred_90d_depth_m": 12.67,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 8.9,
+      "water_column_90d_m": 5.33,
+      "stored_litres": 27073,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 490.9,
+      "slope_deg": 1.41,
+      "dw_crops_pct": 29.8,
+      "dw_built_pct": 11.1,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 13.05,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 6.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 17.25,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 6.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 17.5,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 6.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 17.1,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 9.1,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_WARNI",
+      "name": "Warni Stress Dug Well",
+      "village": "Warni (Bhinder)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.5633,
+      "lon": 74.2255,
+      "total_depth_m": 22.0,
+      "diameter_m": 3.0,
+      "current_depth_m": 17.4,
+      "pred_60d_depth_m": 17.5,
+      "pred_90d_depth_m": 17.55,
+      "latest_obs_date": "2023-11-10",
+      "status": "AMBER",
+      "water_column_m": 4.6,
+      "water_column_90d_m": 4.45,
+      "stored_litres": 20852,
+      "recommended_crop": "Mustard (80%) + Chickpea (20%)",
+      "strategy": "\ud83d\udfe1 MODERATE WATER SECURITY: Caution! Switch to Mustard / Gram",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 472.8,
+      "slope_deg": 1.81,
+      "dw_crops_pct": 24.4,
+      "dw_built_pct": 19.8,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 16.82,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 6.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 16.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 9.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 13.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 4.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 16.4,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 17.4,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7985",
+      "name": "Vallabhnagar Dug Well",
+      "village": "Vallabhnagar",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.67257,
+      "lon": 74.00707,
+      "total_depth_m": 25.7,
+      "diameter_m": 3.0,
+      "current_depth_m": 5.4,
+      "pred_60d_depth_m": 5.91,
+      "pred_90d_depth_m": 6.12,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 20.3,
+      "water_column_90d_m": 19.58,
+      "stored_litres": 127800,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 484.4,
+      "slope_deg": 2.63,
+      "dw_crops_pct": 20.9,
+      "dw_built_pct": 35.2,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 5.62,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 4.8,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 6.4,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 3.9,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 5.75,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 4.8,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 5.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 5.4,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7963",
+      "name": "Lalpura Stress Dug Well",
+      "village": "Lalpura (Bhinder East)",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.537,
+      "lon": 74.18892,
+      "total_depth_m": 25.0,
+      "diameter_m": 3.0,
+      "current_depth_m": 20.7,
+      "pred_60d_depth_m": 20.99,
+      "pred_90d_depth_m": 21.12,
+      "latest_obs_date": "2023-11-10",
+      "status": "AMBER",
+      "water_column_m": 4.3,
+      "water_column_90d_m": 3.88,
+      "stored_litres": 16823,
+      "recommended_crop": "Mustard (80%) + Chickpea (20%)",
+      "strategy": "\ud83d\udfe1 MODERATE WATER SECURITY: Caution! Switch to Mustard / Gram",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 485.8,
+      "slope_deg": 1.04,
+      "dw_crops_pct": 36.3,
+      "dw_built_pct": 10.4,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2020-05-30",
+          "depth_m": 19.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 15.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 21.35,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 17.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-05-30",
+          "depth_m": 21.7,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2022-11-10",
+          "depth_m": 11.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 19.5,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 20.7,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7949",
+      "name": "Bhinder Town Dug Well",
+      "village": "Bhinder",
+      "block": "Bhinder",
+      "well_type": "DW",
+      "formation": "GNEISS",
+      "lat": 24.52341,
+      "lon": 74.18215,
+      "total_depth_m": 32.7,
+      "diameter_m": 3.0,
+      "current_depth_m": 20.25,
+      "pred_60d_depth_m": 20.9,
+      "pred_90d_depth_m": 21.62,
+      "latest_obs_date": "2023-11-10",
+      "status": "GREEN",
+      "water_column_m": 12.45,
+      "water_column_90d_m": 11.08,
+      "stored_litres": 67717,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "Rajasthan GWD Open Dug Well (Latest: 2023-11-10)",
+      "elev_m": 491.3,
+      "slope_deg": 1.99,
+      "dw_crops_pct": 14.7,
+      "dw_built_pct": 43.5,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2019-05-30",
+          "depth_m": 23.3,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2019-11-10",
+          "depth_m": 9.0,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-05-30",
+          "depth_m": 20.4,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2020-11-10",
+          "depth_m": 17.1,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-05-30",
+          "depth_m": 22.6,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2021-11-10",
+          "depth_m": 17.1,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-05-30",
+          "depth_m": 21.8,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2023-11-10",
+          "depth_m": 20.25,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "Bhinder_Pz_1",
+      "name": "CGWB Bhinder Piezometer",
+      "village": "Bhinder CGWB Station",
+      "block": "Bhinder",
+      "well_type": "PZ",
+      "formation": "GNEISS",
+      "lat": 24.5075,
+      "lon": 74.1667,
+      "total_depth_m": 20.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 1.36,
+      "pred_60d_depth_m": 2.01,
+      "pred_90d_depth_m": 2.52,
+      "latest_obs_date": "2026-11-29",
+      "status": "GREEN",
+      "water_column_m": 18.64,
+      "water_column_90d_m": 17.48,
+      "stored_litres": 282,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2026-11-29)",
+      "elev_m": 473.6,
+      "slope_deg": 4.0,
+      "dw_crops_pct": 13.3,
+      "dw_built_pct": 5.0,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2026-09-13",
+          "depth_m": 0.49,
+          "rainfall_mm": 11.0
+        },
+        {
+          "date": "2026-09-20",
+          "depth_m": 0.42,
+          "rainfall_mm": 72.6
+        },
+        {
+          "date": "2026-09-27",
+          "depth_m": 0.39,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-10-04",
+          "depth_m": 0.5,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-11",
+          "depth_m": 0.54,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-18",
+          "depth_m": 0.49,
+          "rainfall_mm": 1.3
+        },
+        {
+          "date": "2026-10-25",
+          "depth_m": 0.47,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-11-01",
+          "depth_m": 0.55,
+          "rainfall_mm": 0.8
+        },
+        {
+          "date": "2026-11-08",
+          "depth_m": 0.76,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "depth_m": 0.99,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "depth_m": 1.2,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "depth_m": 1.36,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "Gadoli_1",
+      "name": "CGWB Gadoli Piezometer",
+      "village": "Gadoli (North Corridor)",
+      "block": "Mavli",
+      "well_type": "PZ",
+      "formation": "GNEISS",
+      "lat": 24.75,
+      "lon": 73.9783,
+      "total_depth_m": 30.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 5.15,
+      "pred_60d_depth_m": 5.57,
+      "pred_90d_depth_m": 5.93,
+      "latest_obs_date": "2026-11-29",
+      "status": "GREEN",
+      "water_column_m": 24.85,
+      "water_column_90d_m": 24.07,
+      "stored_litres": 399,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2026-11-29)",
+      "elev_m": 497.8,
+      "slope_deg": 1.69,
+      "dw_crops_pct": 20.1,
+      "dw_built_pct": 10.2,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2026-09-13",
+          "depth_m": 5.68,
+          "rainfall_mm": 11.0
+        },
+        {
+          "date": "2026-09-20",
+          "depth_m": 6.27,
+          "rainfall_mm": 72.6
+        },
+        {
+          "date": "2026-09-27",
+          "depth_m": 6.43,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-10-04",
+          "depth_m": 5.57,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-11",
+          "depth_m": 3.83,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-18",
+          "depth_m": 2.95,
+          "rainfall_mm": 1.3
+        },
+        {
+          "date": "2026-10-25",
+          "depth_m": 3.17,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-11-01",
+          "depth_m": 4.39,
+          "rainfall_mm": 0.8
+        },
+        {
+          "date": "2026-11-08",
+          "depth_m": 4.68,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "depth_m": 4.77,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "depth_m": 4.94,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "depth_m": 5.15,
+          "rainfall_mm": 0.0
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_8214",
+      "name": "Mavli GWD Piezometer",
+      "village": "Mavli (North Catchment)",
+      "block": "Mavli",
+      "well_type": "PZ",
+      "formation": "GNEISS",
+      "lat": 24.788493,
+      "lon": 73.976972,
+      "total_depth_m": 50.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 5.08,
+      "pred_60d_depth_m": 5.16,
+      "pred_90d_depth_m": 5.27,
+      "latest_obs_date": "2026-09-06",
+      "status": "GREEN",
+      "water_column_m": 44.92,
+      "water_column_90d_m": 44.73,
+      "stored_litres": 764,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2026-09-06)",
+      "elev_m": 499.7,
+      "slope_deg": 1.87,
+      "dw_crops_pct": 9.5,
+      "dw_built_pct": 54.8,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2026-06-21",
+          "depth_m": 6.94,
+          "rainfall_mm": 10.1
+        },
+        {
+          "date": "2026-06-28",
+          "depth_m": 6.98,
+          "rainfall_mm": 15.2
+        },
+        {
+          "date": "2026-07-05",
+          "depth_m": 6.98,
+          "rainfall_mm": 56.0
+        },
+        {
+          "date": "2026-07-12",
+          "depth_m": 6.75,
+          "rainfall_mm": 47.9
+        },
+        {
+          "date": "2026-07-19",
+          "depth_m": 6.49,
+          "rainfall_mm": 4.0
+        },
+        {
+          "date": "2026-07-26",
+          "depth_m": 6.25,
+          "rainfall_mm": 127.0
+        },
+        {
+          "date": "2026-08-02",
+          "depth_m": 6.04,
+          "rainfall_mm": 40.8
+        },
+        {
+          "date": "2026-08-09",
+          "depth_m": 5.77,
+          "rainfall_mm": 11.4
+        },
+        {
+          "date": "2026-08-16",
+          "depth_m": 5.46,
+          "rainfall_mm": 88.8
+        },
+        {
+          "date": "2026-08-23",
+          "depth_m": 5.23,
+          "rainfall_mm": 1.9
+        },
+        {
+          "date": "2026-08-30",
+          "depth_m": 5.12,
+          "rainfall_mm": 13.4
+        },
+        {
+          "date": "2026-09-06",
+          "depth_m": 5.08,
+          "rainfall_mm": 2.2
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_8145",
+      "name": "Kurabad GWD Piezometer",
+      "village": "Kurabad (South Rim)",
+      "block": "Kurabad",
+      "well_type": "PZ",
+      "formation": "GNEISS",
+      "lat": 24.456765,
+      "lon": 73.973132,
+      "total_depth_m": 35.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 11.62,
+      "pred_60d_depth_m": 10.33,
+      "pred_90d_depth_m": 10.07,
+      "latest_obs_date": "2024-06-30",
+      "status": "GREEN",
+      "water_column_m": 23.38,
+      "water_column_90d_m": 24.93,
+      "stored_litres": 414,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2024-06-30)",
+      "elev_m": 363.4,
+      "slope_deg": 3.46,
+      "dw_crops_pct": 19.0,
+      "dw_built_pct": 29.0,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2024-04-14",
+          "depth_m": 9.97,
+          "rainfall_mm": 2.3
+        },
+        {
+          "date": "2024-04-21",
+          "depth_m": 9.98,
+          "rainfall_mm": 0.3
+        },
+        {
+          "date": "2024-04-28",
+          "depth_m": 10.08,
+          "rainfall_mm": 0.8
+        },
+        {
+          "date": "2024-05-05",
+          "depth_m": 10.24,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2024-05-12",
+          "depth_m": 10.44,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2024-05-19",
+          "depth_m": 10.57,
+          "rainfall_mm": 0.4
+        },
+        {
+          "date": "2024-05-26",
+          "depth_m": 10.67,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2024-06-02",
+          "depth_m": 10.79,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2024-06-09",
+          "depth_m": 11.01,
+          "rainfall_mm": 5.6
+        },
+        {
+          "date": "2024-06-16",
+          "depth_m": 11.23,
+          "rainfall_mm": 6.3
+        },
+        {
+          "date": "2024-06-23",
+          "depth_m": 11.48,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2024-06-30",
+          "depth_m": 11.62,
+          "rainfall_mm": 95.5
+        }
+      ]
+    },
+    {
+      "well_id": "RJGW_7916",
+      "name": "Badgaon GWD Piezometer",
+      "village": "Badgaon (West Udaipur)",
+      "block": "Badgaon",
+      "well_type": "PZ",
+      "formation": "Phyllite",
+      "lat": 24.628378,
+      "lon": 73.685636,
+      "total_depth_m": 50.0,
+      "diameter_m": 0.15,
+      "current_depth_m": 6.71,
+      "pred_60d_depth_m": 6.0,
+      "pred_90d_depth_m": 6.04,
+      "latest_obs_date": "2026-11-29",
+      "status": "GREEN",
+      "water_column_m": 43.29,
+      "water_column_90d_m": 43.96,
+      "stored_litres": 750,
+      "recommended_crop": "Wheat (75%) + Mustard (25%)",
+      "strategy": "\ud83d\udfe2 HIGH WATER SECURITY: Safe for Wheat Cultivation",
+      "reading_type": "GoI NWDP 6-Hourly DWLR (Latest: 2026-11-29)",
+      "elev_m": 588.5,
+      "slope_deg": 2.0,
+      "dw_crops_pct": 14.5,
+      "dw_built_pct": 54.5,
+      "era5_et0_mm_day": 3.67,
+      "era5_latest_date": "2026-11-29",
+      "seed_history": [
+        {
+          "date": "2026-09-13",
+          "depth_m": 4.51,
+          "rainfall_mm": 11.0
+        },
+        {
+          "date": "2026-09-20",
+          "depth_m": 4.66,
+          "rainfall_mm": 72.6
+        },
+        {
+          "date": "2026-09-27",
+          "depth_m": 4.64,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-10-04",
+          "depth_m": 4.62,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-11",
+          "depth_m": 4.86,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-10-18",
+          "depth_m": 5.23,
+          "rainfall_mm": 1.3
+        },
+        {
+          "date": "2026-10-25",
+          "depth_m": 5.58,
+          "rainfall_mm": 1.1
+        },
+        {
+          "date": "2026-11-01",
+          "depth_m": 5.89,
+          "rainfall_mm": 0.8
+        },
+        {
+          "date": "2026-11-08",
+          "depth_m": 6.13,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-15",
+          "depth_m": 6.37,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-22",
+          "depth_m": 6.55,
+          "rainfall_mm": 0.0
+        },
+        {
+          "date": "2026-11-29",
+          "depth_m": 6.71,
+          "rainfall_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

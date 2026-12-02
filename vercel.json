@@ -1,21 +1,10 @@
 {
-  "cleanUrls": true,
+  "version": 2,
   "rewrites": [
-    {
-      "source": "/api/wells",
-      "destination": "/api/wells.py"
-    },
-    {
-      "source": "/api/forecast",
-      "destination": "/api/forecast.py"
-    },
-    {
-      "source": "/api/advisory",
-      "destination": "/api/advisory.py"
-    },
-    {
-      "source": "/api/guard/validate",
-      "destination": "/api/guard/validate.py"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index.py?__path__=$1" },
+    { "source": "/static/(.*)", "destination": "/static/$1" },
+    { "source": "/favicon.svg", "destination": "/static/favicon.svg" },
+    { "source": "/favicon.ico", "destination": "/static/favicon.svg" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

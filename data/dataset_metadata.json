@@ -1,27 +1,42 @@
 {
-  "dataset_file": "data/test_seqs.npz",
-  "total_sequences": 21,
-  "train_sequences": 14,
-  "test_sequences": 3,
-  "lookback_weeks": 4,
-  "num_features": 6,
+  "dataset_file": "data/dataset_marvi_real_lstm.npz",
+  "zero_synthetic_policy": true,
+  "total_sequences": 1132,
+  "train_sequences": 828,
+  "test_sequences": 304,
+  "lookback_weeks": 8,
+  "num_features": 20,
   "feature_names": [
     "gwl_smooth_m",
+    "gwl_delta_1wk",
+    "gwl_delta_4wk",
+    "gwl_delta_12wk",
     "weekly_rain_mm",
     "rain_4wk_sum_mm",
-    "weekly_temp_c",
+    "rain_12wk_sum_mm",
+    "rain_26wk_sum_mm",
+    "et0_4wk_mm",
+    "sm_7_28cm",
     "doy_sin",
-    "doy_cos"
+    "doy_cos",
+    "d60_sin",
+    "d60_cos",
+    "d90_sin",
+    "d90_cos",
+    "z_depth",
+    "r_net_12w",
+    "dw_crops_pct",
+    "elev_m"
   ],
   "train_date_range": [
-    "2023-01-22",
-    "2023-04-23"
+    "2021-05-09",
+    "2024-09-29"
   ],
   "test_date_range": [
-    "2023-05-28",
-    "2023-06-11"
+    "2025-01-05",
+    "2026-09-06"
   ],
-  "purge_gap_weeks": 4,
+  "purge_gap_weeks": 14,
   "targets": [
     "60_days_ahead (8 weeks)",
     "90_days_ahead (12 weeks)"

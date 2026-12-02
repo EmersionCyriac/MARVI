@@ -76,40 +76,38 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Monitored Stations</div>
-                    <div class="stat-value" id="kpi-total-stations">10 Wells</div>
-                    <div class="stat-sub" id="kpi-station-types">9 Farmer Wells + 1 CGWB Piezometer</div>
+                    <div class="stat-value" id="kpi-total-stations">18 Stations</div>
+                    <div class="stat-sub" id="kpi-station-types">Loading GoI NWDP Stations...</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Mean Water Table Depth</div>
-                    <div class="stat-value" id="kpi-mean-depth">11.5 m bgl</div>
-                    <div class="stat-sub" id="kpi-depth-range">Ranging from 6.8m to 16.4m</div>
+                    <div class="stat-value" id="kpi-mean-depth">-- m bgl</div>
+                    <div class="stat-sub" id="kpi-depth-range">Verified CGWB &bull; Raj GWD Data</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Aquifer Security Distribution</div>
                     <div class="chip-group" id="kpi-security-dist">
-                        <span class="chip chip-green"><span class="chip-dot"></span> 6 Safe</span>
-                        <span class="chip chip-amber"><span class="chip-dot"></span> 3 Alert</span>
-                        <span class="chip chip-red"><span class="chip-dot"></span> 1 Stress</span>
+                        <span class="chip chip-green"><span class="chip-dot"></span> -- Safe</span>
+                        <span class="chip chip-amber"><span class="chip-dot"></span> -- Alert</span>
+                        <span class="chip chip-red"><span class="chip-dot"></span> -- Stress</span>
                     </div>
                     <div class="dist-bar" id="kpi-dist-bar">
-                        <div class="dist-bar-green" style="width: 60%;"></div>
-                        <div class="dist-bar-amber" style="width: 30%;"></div>
-                        <div class="dist-bar-red" style="width: 10%;"></div>
+                        <div class="dist-bar-green" style="width: 100%;"></div>
                     </div>
-                    <div class="stat-sub" style="margin-top: 0.4rem;">Hedging Strategy: Wheat + Mustard</div>
+                    <div class="stat-sub" style="margin-top: 0.4rem;">Strict 90-Day Flowering Storage Gate</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-label">Bhujal Jankaars</div>
-                    <div class="stat-value">12 Volunteers</div>
-                    <div class="stat-sub">Weekly Sunday Telemetry</div>
+                    <div class="stat-label">Verified Basin & EO Scope</div>
+                    <div class="stat-value" id="kpi-coverage-count">92 Villages</div>
+                    <div class="stat-sub" id="kpi-coverage-sub">ERA5-Land &bull; 342 Dynamic World Scenes</div>
                 </div>
             </div>
 
             <!-- Leaflet Map Card -->
             <div class="card">
                 <div class="card-title">
-                    <span>Village Aquifer Map</span>
-                    <span style="font-size:0.82rem; font-weight:normal; color:var(--text-muted);">Click any station pin to view storage, crop advice, and AI forecast</span>
+                    <span>Dharta & Bhinder Basin Aquifer Map</span>
+                    <span style="font-size:0.82rem; font-weight:normal; color:var(--text-muted);">Click any station pin to view storage, terrain EO, crop advice, and AI forecast</span>
                 </div>
                 <div id="map"></div>
             </div>
@@ -117,8 +115,8 @@
             <!-- Well Fleet Table -->
             <div class="card">
                 <div class="card-title">
-                    <span>Monitored Well Network Status (10 Stations)</span>
-                    <span class="table-scroll-hint">← Swipe to view all 8 columns →</span>
+                    <span id="map-stations-title">Monitored Well Network Status (GoI NWDP Stations)</span>
+                    <span class="table-scroll-hint">&larr; Swipe to view all 8 columns &rarr;</span>
                 </div>
                 <div class="table-responsive">
                     <table class="data-table">
@@ -150,34 +148,33 @@
             <div class="card">
                 <div class="card-title">
                     <span>Physics-Informed Dual-Horizon Forecaster</span>
-                    <span class="status-badge status-green">Model: PyTorch 2-Layer LSTM (R²=0.92)</span>
+                    <span id="fc-model-badge" class="status-badge status-green">Model: LSTM + Ridge + GBR (Unseen 60d R² = 0.893 | 90d R² = 0.783)</span>
                 </div>
-                <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.2rem;">
-                    Physics loss incorporates aquifer mass conservation: &Delta;h &prop; &sum;(Recharge &minus; Pumping).
-                    Select any well to inspect its unique hydrogeological depth, seasonal recession rate, and 60d / 90d forecasts.
+                <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.0rem;">
+                    Physics loss enforces aquifer mass conservation: &Delta;h &prop; &sum;(Recharge &minus; ET₀ &minus; Extraction).
+                    Trained chronologically on verified GoI NWDP 6-hourly telemetry &amp; 92 Rajasthan GWD Rabi villages with shaded <strong>P10&ndash;P90 climate uncertainty cones</strong>.
                 </p>
+
+                <!-- Station Category Quick Filter -->
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.85rem;">
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Filter Stations:</span>
+                    <button id="btn-fc-filter-all" type="button" class="btn" style="padding:3px 10px; font-size:0.78rem;" onclick="filterForecastStations('ALL')">All Verified (18)</button>
+                    <button id="btn-fc-filter-pz" type="button" class="btn btn-outline" style="padding:3px 10px; font-size:0.78rem;" onclick="filterForecastStations('PZ')">6-Hourly Automated Sensors (6)</button>
+                    <button id="btn-fc-filter-dw" type="button" class="btn btn-outline" style="padding:3px 10px; font-size:0.78rem;" onclick="filterForecastStations('DW')">Bi-Annual Village Dug Wells (12)</button>
+                </div>
 
                 <!-- Well Selector Bar -->
                 <div class="forecast-selector-bar">
                     <div class="forecast-selector-left">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-accent);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-accent); flex-shrink:0;">
                             <circle cx="12" cy="12" r="10"></circle>
                             <circle cx="12" cy="12" r="6"></circle>
                             <circle cx="12" cy="12" r="2"></circle>
                         </svg>
-                        <div>
-                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Select Monitored Well:</div>
-                            <select id="forecast-well-select" style="font-weight:600; font-size:0.95rem; padding:0.45rem 0.75rem; border-radius:6px; border:1px solid var(--border); background:white; min-width:340px; color:#0f172a; cursor:pointer;">
-                                <option value="RJ-DHT-01">RJ-DHT-01 - Ramesh Patel (Dharta Center) [GREEN]</option>
-                                <option value="RJ-DHT-02">RJ-DHT-02 - Suresh Meena (Dharta East) [AMBER]</option>
-                                <option value="RJ-DHT-03">RJ-DHT-03 - Kalu Ram (Dharta South) [GREEN]</option>
-                                <option value="RJ-DHT-04">RJ-DHT-04 - Mohan Lal (Dharta West Check Dam) [GREEN]</option>
-                                <option value="RJ-DHT-05">RJ-DHT-05 - Shanti Devi (Dharta Village Core) [GREEN]</option>
-                                <option value="RJ-DHT-06">RJ-DHT-06 - Bhagwati Lal (Dharta North Ridge) [RED]</option>
-                                <option value="RJ-DHT-07">RJ-DHT-07 - Leela Bai (Kundai Pond Zone) [GREEN]</option>
-                                <option value="RJ-DHT-08">RJ-DHT-08 - Bheru Singh (Badgaon Road) [AMBER]</option>
-                                <option value="RJ-DHT-09">RJ-DHT-09 - Chhagan Lal (Rundera Farm Cluster) [AMBER]</option>
-                                <option value="Bhinder_Pz_1">Bhinder_Pz_1 - CGWB Regional Piezometer [GREEN]</option>
+                        <div class="forecast-selector-field">
+                            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:2px;">Select Monitored Station:</div>
+                            <select id="forecast-well-select">
+                                <option value="">Loading verified GoI NWDP stations...</option>
                             </select>
                         </div>
                     </div>
@@ -186,20 +183,24 @@
                     </div>
                 </div>
 
+                <div id="forecast-station-note" class="alert-box alert-info" style="margin-bottom:1rem; padding:0.6rem 0.9rem; font-size:0.82rem;">
+                    Loading station measurement cadence &amp; uncertainty envelope...
+                </div>
+
                 <!-- Dual Horizon KPI Cards -->
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-label">60-Day Horizon Forecast</div>
+                        <div class="stat-label" id="kpi-60d-label">60-Day Horizon Forecast</div>
                         <div class="stat-value" id="kpi-60d-pred">-- m</div>
                         <div class="stat-sub">
-                            Actual Test Truth: <strong id="kpi-60d-true">-- m</strong> &bull; <span id="kpi-60d-diff" style="color:var(--green); font-weight:bold;">--</span> &bull; <strong>R² = 0.92</strong>
+                            <span id="kpi-60d-truth-label">Actual Test Truth</span>: <strong id="kpi-60d-true">-- m</strong> &bull; <span id="kpi-60d-diff" style="color:var(--green); font-weight:bold;">--</span> &bull; <strong id="kpi-60d-r2">R² = --</strong>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-label">90-Day Horizon Forecast (Flowering Gate)</div>
+                        <div class="stat-label" id="kpi-90d-label">90-Day Horizon Forecast (Flowering Gate)</div>
                         <div class="stat-value" id="kpi-90d-pred">-- m</div>
                         <div class="stat-sub">
-                            Actual Test Truth: <strong id="kpi-90d-true">-- m</strong> &bull; <span id="kpi-90d-diff" style="color:var(--green); font-weight:bold;">--</span> &bull; <strong>R² = 0.86</strong>
+                            <span id="kpi-90d-truth-label">Actual Test Truth</span>: <strong id="kpi-90d-true">-- m</strong> &bull; <span id="kpi-90d-diff" style="color:var(--green); font-weight:bold;">--</span> &bull; <strong id="kpi-90d-r2">R² = --</strong>
                         </div>
                     </div>
                 </div>
@@ -208,7 +209,10 @@
                 <div class="horizon-switcher-bar">
                     <div class="horizon-switcher-label">
                         <span>Forecast Horizon:</span>
-                        <span class="horizon-sub-label">(Compare Predicted vs Actual)</span>
+                        <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.8rem; font-weight:600; color:#475569; margin-left:8px; cursor:pointer;">
+                            <input type="checkbox" id="chk-show-band" checked onchange="if(window._redrawForecast) window._redrawForecast()" style="width:auto; cursor:pointer;">
+                            <span>Show 80% Climate Confidence Band (P10&ndash;P90)</span>
+                        </label>
                     </div>
                     <div class="horizon-btn-group">
                         <button id="btn-horizon-60d" class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="setHorizonMode('60D')">
@@ -262,18 +266,8 @@
                         <span style="color:#cbd5e1;">|</span>
                         <div style="display:flex; align-items:center; gap:0.4rem;">
                             <label style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Load Well:</label>
-                            <select id="sim-well-select" style="font-size:0.82rem; font-weight:600; padding:4px 8px; border-radius:6px; background:white; border:1px solid var(--border); max-width:280px; cursor:pointer;">
-                                <option value="">-- Choose Monitored Well --</option>
-                                <option value="RJ-DHT-01">RJ-DHT-01 - Ramesh Patel (9.6m depth)</option>
-                                <option value="RJ-DHT-02">RJ-DHT-02 - Suresh Meena (14.8m depth)</option>
-                                <option value="RJ-DHT-03">RJ-DHT-03 - Kalu Ram (10.2m depth)</option>
-                                <option value="RJ-DHT-04">RJ-DHT-04 - Mohan Lal (6.8m depth)</option>
-                                <option value="RJ-DHT-05">RJ-DHT-05 - Shanti Devi (11.4m depth)</option>
-                                <option value="RJ-DHT-06">RJ-DHT-06 - Bhagwati Lal (16.4m depth)</option>
-                                <option value="RJ-DHT-07">RJ-DHT-07 - Leela Bai (7.4m depth)</option>
-                                <option value="RJ-DHT-08">RJ-DHT-08 - Bheru Singh (13.9m depth)</option>
-                                <option value="RJ-DHT-09">RJ-DHT-09 - Chhagan Lal (12.1m depth)</option>
-                                <option value="Bhinder_Pz_1">Bhinder_Pz_1 - CGWB Piezometer (12.8m depth)</option>
+                            <select id="sim-well-select" style="font-size:0.82rem; font-weight:600; padding:4px 8px; border-radius:6px; background:white; border:1px solid var(--border); max-width:300px; cursor:pointer;">
+                                <option value="">-- Choose Monitored Station --</option>
                             </select>
                         </div>
                     </div>
@@ -289,11 +283,11 @@
                                 <span>Current Water Depth (meters bgl):</span>
                                 <span class="form-value-badge" id="val-depth">9.6 m</span>
                             </div>
-                            <input type="range" id="sim-depth" min="2.0" max="20.0" step="0.2" value="9.6">
+                            <input type="range" id="sim-depth" min="1.0" max="25.0" step="0.1" value="9.6">
                             <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-                                <span>2m (Full well)</span>
+                                <span>1m (Full well)</span>
                                 <span>10m (Average)</span>
-                                <span>20m (Empty)</span>
+                                <span>25m (Deep)</span>
                             </div>
                         </div>
 
@@ -302,9 +296,9 @@
                                 <span>Well Diameter (meters):</span>
                                 <span class="form-value-badge" id="val-diam">2.5 m</span>
                             </div>
-                            <input type="range" id="sim-diam" min="1.0" max="5.0" step="0.1" value="2.5">
+                            <input type="range" id="sim-diam" min="0.15" max="5.0" step="0.05" value="2.5">
                             <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-                                <span>1m (Tube well)</span>
+                                <span>0.15m (Piezometer)</span>
                                 <span>2.5m (Typical dug well)</span>
                                 <span>5m (Wide community well)</span>
                             </div>
@@ -315,11 +309,11 @@
                                 <span>Total Well Physical Depth (meters):</span>
                                 <span class="form-value-badge" id="val-total">18.0 m</span>
                             </div>
-                            <input type="range" id="sim-total" min="10.0" max="25.0" step="0.5" value="18.0">
+                            <input type="range" id="sim-total" min="10.0" max="80.0" step="0.5" value="18.0">
                             <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
                                 <span>10m (Shallow)</span>
-                                <span>18m (Bedrock)</span>
-                                <span>25m (Deep drilled)</span>
+                                <span>25m (Deep DW)</span>
+                                <span>80m (PZ Bore)</span>
                             </div>
                         </div>
 
@@ -509,32 +503,34 @@
                         <span>Hydrological & Agronomic Calculation Methodology (Peer-Review Rigor)</span>
                         <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleMathDrawer()">Close</button>
                     </div>
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;">
+                    <div style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); display:grid; gap:1rem;">
                         <div>
-                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">1. Crop Water Requirements (FAO-56 Penman-Monteith)</h5>
-                            <div class="formula-box">ET_c = K_c &times; ET_0</div>
+                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">1. FAO-56 Crop Evapotranspiration Equation</h5>
+                            <div class="formula-box">ET<sub>c</sub> = K<sub>c</sub> &times; ET<sub>0</sub></div>
                             <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
-                                Reference evapotranspiration (ET₀) calculated from IMD gridded solar radiation, temperature, and relative humidity. Crop coefficient (K_c) dynamically modulates across vegetative, flowering, and maturity stages.
+                                Reference evapotranspiration (ET<sub>0</sub>) from ECMWF ERA5-Land (2015&ndash;2026-11-29) &amp; NASA POWER.
                             </p>
                             <table class="math-table">
-                                <thead><tr><th>Crop</th><th>K_c (Init)</th><th>K_c (Mid)</th><th>Water Req (mm)</th></tr></thead>
+                                <thead><tr><th>Crop</th><th>K<sub>c</sub> (Init/Mid)</th><th>Demand</th><th>Yield / m&sup3; (PWP / EWP)</th></tr></thead>
                                 <tbody>
-                                    <tr><td>Wheat (Gehun)</td><td>0.40</td><td>1.15</td><td>450 mm (4,500 m³/ha)</td></tr>
-                                    <tr><td>Mustard (Sarson)</td><td>0.35</td><td>1.05</td><td>240 mm (2,400 m³/ha)</td></tr>
-                                    <tr><td>Chickpea (Chana)</td><td>0.40</td><td>1.00</td><td>180 mm (1,800 m³/ha)</td></tr>
+                                    <tr><td>Wheat (Gehun)</td><td>0.40 / 1.15</td><td>450 mm</td><td>0.78 kg/m&sup3; &bull; &#8377;10.22/m&sup3;</td></tr>
+                                    <tr><td>Mustard (Sarson)</td><td>0.35 / 1.05</td><td>240 mm</td><td>0.67 kg/m&sup3; &bull; &#8377;16.67/m&sup3;</td></tr>
+                                    <tr><td>Chickpea (Chana)</td><td>0.40 / 1.00</td><td>180 mm</td><td>0.72 kg/m&sup3; &bull; &#8377;18.89/m&sup3;</td></tr>
                                 </tbody>
                             </table>
+                            <h5 style="margin-top:0.65rem; margin-bottom:0.35rem; color:#0f172a;">2. Effective Lift &amp; Pumping Surcharge Equation</h5>
+                            <div class="formula-box">D<sub>eff</sub> = (D<sub>now</sub> + D<sub>90d</sub>) / 2 &nbsp;|&nbsp; C<sub>pump</sub> = C<sub>base</sub> &times; max(0, (D<sub>eff</sub> &minus; 10) &times; 0.025)</div>
                         </div>
                         <div>
-                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">2. Dynamic Aquifer Storage & Usable Volume</h5>
-                            <div class="formula-box">&Delta;V_aquifer = Area &times; S_y &times; &Delta;h</div>
-                            <div class="formula-box">V_well = &pi; &times; r² &times; (h_water - h_buffer) &times; 1000 [L]</div>
+                            <h5 style="margin-bottom:0.35rem; color:#0f172a;">3. Cylinder Storage &amp; Rabi Recuperation Ratio</h5>
+                            <div class="formula-box">V<sub>usable</sub> = &pi;r&sup2; &times; max(0, h<sub>col</sub> &minus; 1.5) &times; 1000 [L]</div>
+                            <div class="formula-box">q<sub>daily</sub> = V<sub>seasonal</sub> / 120 d &nbsp;|&nbsp; N<sub>cycles</sub> = V<sub>seasonal</sub> / V<sub>usable</sub></div>
                             <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4;">
-                                Specific Yield (S_y) validated against CGWB Hard-Rock Granite benchmarks (S_y = 0.02). A minimum safety cushion h_buffer = 1.5m is excluded from usable storage to protect submersible/centrifugal pumps from air suction and sediment vortexing.
+                                Excludes mandatory h<sub>buffer</sub> = 1.5 m pump suction cushion. <strong>Rabi Recuperation Ratio</strong> reconciles snapshot dug-well capacity (L) with 120-day lateral aquifer recharge demand (m&sup3;/day).
                             </p>
-                            <h5 style="margin-top:0.6rem; margin-bottom:0.35rem; color:#0f172a;">3. Water Productivity Indices</h5>
-                            <div class="formula-box">PWP = Yield (kg) / Consumed Water (m³)</div>
-                            <div class="formula-box">EWP = Net Profit (₹) / Consumed Water (m³)</div>
+                            <h5 style="margin-top:0.6rem; margin-bottom:0.35rem; color:#0f172a;">4. Water Productivity &amp; EKF Mahalanobis Gate</h5>
+                            <div class="formula-box">PWP = Yield (kg) / V<sub>water</sub> (m&sup3;) &nbsp;|&nbsp; EWP = Net Profit (&#8377;) / V<sub>water</sub> (m&sup3;)</div>
+                            <div class="formula-box">Z<sub>EKF</sub> = |d<sub>obs</sub> &minus; d<sub>pred</sub>| / &radic;(P<sub>00</sub> + R)</div>
                         </div>
                     </div>
                 </div>
@@ -552,31 +548,22 @@
                     <span class="status-badge status-green">Layer 1: Physics &bull; Layer 2: EKF &bull; Layer 3: Spatial</span>
                 </div>
                 <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.25rem;">
-                    Validate raw crowdsourced readings from BhuJal Jankaars across all 10 watershed stations. Automatically catches 10x decimal slips, active pumping cone drawdown, and negative depth errors.
+                    Validate raw crowdsourced readings across all verified GoI NWDP & Bhinder watershed stations. Automatically catches 10x decimal slips, active pumping cone drawdown, and negative depth errors.
                 </p>
 
                 <div class="grid-2">
                     <!-- Form -->
                     <div>
                         <div class="form-group">
-                            <label class="form-label">Select Target Well:</label>
+                            <label class="form-label">Select Target Station:</label>
                             <select id="guard-well" style="cursor:pointer;">
-                                <option value="RJ-DHT-01">RJ-DHT-01 - Ramesh Patel (Dharta Center - 18.0m total)</option>
-                                <option value="RJ-DHT-02">RJ-DHT-02 - Suresh Meena (Dharta East - 18.0m total)</option>
-                                <option value="RJ-DHT-03">RJ-DHT-03 - Kalu Ram (Dharta South - 16.0m total)</option>
-                                <option value="RJ-DHT-04">RJ-DHT-04 - Mohan Lal (Dharta West Check Dam - 15.0m total)</option>
-                                <option value="RJ-DHT-05">RJ-DHT-05 - Shanti Devi (Dharta Village Core - 17.0m total)</option>
-                                <option value="RJ-DHT-06">RJ-DHT-06 - Bhagwati Lal (Dharta North Ridge - 19.0m total)</option>
-                                <option value="RJ-DHT-07">RJ-DHT-07 - Leela Bai (Kundai Pond Zone - 14.0m total)</option>
-                                <option value="RJ-DHT-08">RJ-DHT-08 - Bheru Singh (Badgaon Road - 18.0m total)</option>
-                                <option value="RJ-DHT-09">RJ-DHT-09 - Chhagan Lal (Rundera Farm Cluster - 16.0m total)</option>
-                                <option value="Bhinder_Pz_1">Bhinder_Pz_1 - CGWB Piezometer (20.0m total)</option>
+                                <option value="">Loading verified stations...</option>
                             </select>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Sounder Tape Depth Reading (meters):</label>
-                            <input type="number" id="guard-depth" step="0.1" value="9.6">
+                            <input type="number" id="guard-depth" step="0.1" value="5.3">
                         </div>
 
                         <div class="form-group" style="display:flex; align-items:center; gap:0.6rem;">
@@ -592,8 +579,8 @@
                         <div style="margin-top:1.25rem;">
                             <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-bottom:0.4rem;">Test Presets:</div>
                             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                                <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(9.6, false)">Normal (9.6m)</button>
-                                <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(25.0, false)">Decimal Slip (25.0m)</button>
+                                <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(5.3, false)">Normal (Observed)</button>
+                                <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(124.0, false)">Decimal Slip (124m)</button>
                                 <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(15.8, true)">Pump Running (15.8m)</button>
                                 <button class="btn btn-outline" style="font-size:0.75rem; padding:4px 8px;" onclick="setGuardPreset(-2.5, false)">Negative (-2.5m)</button>
                             </div>
@@ -668,22 +655,22 @@
                     </div>
                     <div class="schema-block">{
   "source": "OurWater_MyWell_Platform",
-  "watershed_id": "DHT_RAJASTHAN",
-  "sync_timestamp": "2026-11-28T09:00:00Z",
+  "watershed_id": "DHARTA_UDAIPUR_RAJASTHAN",
+  "schema": "ourwater.v1",
   "readings": [
-    { "well_id": "RJ-DHT-01", "bj_id": "BJ-104", "depth_m": 9.60, "timestamp": "2026-11-23" },
-    { "well_id": "RJ-DHT-02", "bj_id": "BJ-108", "depth_m": 14.80, "timestamp": "2026-11-23" }
+    { "well_id": "RJGW_7948", "village": "Bhatewer (Dharta North)", "depth_to_water_m": 2.39, "latest_date": "2026-05-31" },
+    { "well_id": "RJGW_PURIYA", "village": "Puriya Kheri (Bhinder North)", "depth_to_water_m": 9.10, "latest_date": "2023-11-10" }
   ]
 }</div>
                 </div>
 
                 <div class="bridge-step-card">
                     <div class="bridge-step-header">
-                        <span>2. AI Filtering & Physics-Informed LSTM Processing</span>
+                        <span>2. AI Filtering & Physics-Informed LSTM + Ridge Processing</span>
                         <span class="status-badge" style="background:#e0e7ff; color:#3730a3;">INTERNAL ENGINE</span>
                     </div>
                     <div style="font-size:0.8rem; color:#475569;">
-                        Extended Kalman Filter (EKF) scrubs pumping drawdowns and typo slips; LSTM computes 60-day & 90-day predictive groundwater recession curves; Agronomic Advisor calculates safe crop sowing and water productivity metrics.
+                        Extended Kalman Filter (EKF) scrubs pumping drawdowns and typo slips; zero-leakage LSTM + Ridge models compute 60d/90d & seasonal Rabi water recession curves; Agronomic Advisor calculates safe crop sowing and ICAR water productivity metrics.
                     </div>
                 </div>
 
@@ -693,24 +680,19 @@
                         <span class="status-badge status-green">POST /api/v1/advisory/village</span>
                     </div>
                     <div style="font-size:0.8rem; color:#475569;">
-                        Pushes calibrated traffic-light alerts, optimal crop allocation percentages, and economic risk warnings back into the OurWater farmer mobile app and village noticeboard displays.
+                        Validates incoming sounder log via Smart Data Guard and returns live crop allocation percentages, usable Litres, and ICAR net profit metrics.
                     </div>
-                    <div class="schema-block">{
+                    <div class="schema-block" id="ourwater-live-output">{
   "destination": "OurWater_Community_Feed",
-  "advisory_horizon": "90_DAYS",
-  "village": "Dharta",
-  "status": "GREEN",
-  "recommended_sowing": "Wheat (75%) + Mustard (25%)",
-  "economic_metrics": {
-    "expected_net_profit_inr": 46200,
-    "economic_water_productivity_inr_m3": 14.82,
-    "downside_drought_risk_penalty_inr": 0
-  },
-  "action_headline": "Aquifer storage robust. Safe for 75% wheat paired with mustard hedge."
+  "well_id": "RJGW_WARNI",
+  "village": "Warni (Bhinder)",
+  "status": "AMBER",
+  "recommended_sowing": "80% Mustard + 20% Chickpea (Zero Wheat)"
 }</div>
                 </div>
 
-                <div style="text-align:right; margin-top:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; gap:0.5rem;">
+                    <button type="button" class="btn btn-outline" onclick="pingOurWaterBridge()">Test Live OurWater Endpoints</button>
                     <button type="button" class="btn" onclick="closeOurWaterModal()">Done / Close Bridge</button>
                 </div>
             </div>
@@ -718,6 +700,6 @@
     </div>
 
     <!-- Custom App Script -->
-    <script src="/static/app.js?v=5.1"></script>
+    <script src="/static/app.js?v=8.0"></script>
 </body>
 </html>
